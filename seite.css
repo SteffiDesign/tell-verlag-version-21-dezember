@@ -837,7 +837,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 .sk-frage h3{font-size:clamp(18px,2vw,26px);margin-top:10px}
 .sk-frage{padding:clamp(14px,2vw,26px)}
 @media (max-width:480px){
-  .lt .lt-regal,.sk-frage .lt-regal{width:min(100vw,520px,calc((100svh - var(--kopf,70px) - 170px)/1.5))}
+  .lt .lt-regal,.sk-frage .lt-regal{width:min(100vw,520px,calc((100svh - var(--kopf,70px) - 170px)/1.5));margin-left:50%;margin-right:0;translate:-50% 0}
 }
 /* Ergebnis kompakt */
 .lt-ekopf{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px)}
