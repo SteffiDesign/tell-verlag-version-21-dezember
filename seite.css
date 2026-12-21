@@ -105,8 +105,8 @@ body.tn-seite::before{content:"";position:fixed;inset:0;z-index:-1;background:ra
 .autorkarte:hover .bild img{filter:none;transform:scale(1.03)}
 .autorkarte .bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(29,19,32,.75));pointer-events:none}
 .autorkarte .bild .leer{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 35%,#3A2A3C,#1D1320);}
-.autorkarte .bild .leer span{font-size:clamp(54px,7vw,84px);font-weight:900;letter-spacing:-.06em;color:rgba(241,239,235,.18)}
-.autorkarte .bild .leer small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,239,235,.4)}
+.autorkarte .bild .leer > span:not(.ersatz-samt){font-size:clamp(54px,7vw,84px);font-weight:900;letter-spacing:-.06em;color:rgba(241,239,235,.18)}
+.autorkarte .bild .leer > small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,239,235,.4)}
 .autorkarte .bild .buchmarke{position:absolute;right:14px;bottom:14px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--rot);color:#fff;padding:6px 9px}
 .autorkarte h2{font-size:22px;letter-spacing:-.03em;margin-top:16px}
 .autorkarte p{font-size:13px;color:var(--muted);margin-top:6px}
@@ -255,7 +255,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 @media (max-width:760px){.lt-teilen{grid-template-columns:minmax(0,1fr)}.lt-karte{max-width:340px}}
 .buchkopf h1{overflow-wrap:break-word;hyphens:manual}
 .lt h1,.kopfbereich h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-.autorkarte .bild .leer small{bottom:auto;top:16px}
+.autorkarte .bild .leer > small{bottom:auto;top:16px}
 
 /* ================= Startseite B (kompakt) ================= */
 /* Auftakt: Lichtkegel, Marke, Satz taucht aus dem Dunkel (wie Startseite A) */
@@ -579,7 +579,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 .autorkarte .bild .leer img.ersatz{position:absolute;left:50%;top:50%;width:auto;height:72%;transform:translate(-50%,-52%);object-fit:contain;filter:drop-shadow(0 16px 24px rgba(0,0,0,.55));box-shadow:none}
 .autorkarte .bild .leer img.ersatz:not(.tuch){box-shadow:0 18px 30px rgba(0,0,0,.5)}
 .autorkarte:hover .bild .leer img.ersatz{transform:translate(-50%,-55%) scale(1.02);filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))}
-.autorkarte .bild .leer small{top:auto!important;bottom:12px;color:rgba(241,239,235,.45);z-index:2}
+.autorkarte .bild .leer > small{top:auto!important;bottom:12px;color:rgba(241,239,235,.45);z-index:2}
 
 /* ---------- Erstes Buch: Zähler und Hinweis (20.12.) ---------- */
 .sk-countdown{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;padding:7px 14px;border:1px solid rgba(211,58,31,.5);background:rgba(211,58,31,.1);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F1EFEB}
@@ -916,3 +916,15 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 .ersatz-samt{display:block;width:46%;margin:0 auto 10px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5))}
 
 .sk-auftakt{overflow-x:clip}
+
+/* 21.12.: verhüllte Bücher in den Autorenkarten mittig, Buchreihe auf dem Handy oben bündig, erstes Buch auf dem Handy mittig */
+.autorkarte .bild .leer .ersatz-samt{position:absolute;left:50%;top:46%;width:52%;margin:0;transform:translate(-50%,-50%)}
+@media (max-width:860px){
+  .sk-reihe{align-items:start}
+  .sk-name b{font-size:14.5px}
+}
+@media (max-width:860px){
+  .sk-erstes-in > *{text-align:center}
+  .sk-erstes h2{margin-inline:auto}
+  .sk-erstes .sk-uhr,.sk-erstes [class*=countdown],.sk-erstes [class*=knoepfe],.sk-erstes [class*=aktion]{justify-content:center;margin-inline:auto}
+}
