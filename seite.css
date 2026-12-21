@@ -269,7 +269,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 .sk-marke3d img{display:block;width:100%;height:auto;position:relative;z-index:2;animation:sk-schwebe 6s ease-in-out infinite}
 @keyframes sk-markean{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes sk-schwebe{0%,100%{translate:0 0}50%{translate:0 -8px}}
-.sk-glanz{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask:url(/bilder/tell-marke.png) center/100% 100% no-repeat;mask:url(/bilder/tell-marke.png) center/100% 100% no-repeat;
+.sk-glanz{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask:url(/tell-verlag-version-21-dezember/bilder/tell-marke.png) center/100% 100% no-repeat;mask:url(/tell-verlag-version-21-dezember/bilder/tell-marke.png) center/100% 100% no-repeat;
   background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.7) 48%,transparent 58%) 160% 0/260% 100% no-repeat;animation:sk-glanz 7s ease-in-out infinite 2s,sk-schwebe 6s ease-in-out infinite}
 @keyframes sk-glanz{0%,62%{background-position:160% 0}82%,100%{background-position:-60% 0}}
 .sk-punkt{position:absolute;left:96.6%;top:47.6%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1;pointer-events:none;
@@ -471,7 +471,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 /* TELL me more */
 .sk-tmm{padding-block:clamp(70px,10vw,140px);background:radial-gradient(70% 90% at 20% 50%,rgba(211,58,31,.22),transparent 70%),#140C16;border-top:1px solid var(--line)}
 .sk-tmm-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,90px);align-items:center}
-@font-face{font-family:"TELL Schreibschrift";src:url(/schrift/sacramento.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"TELL Schreibschrift";src:url(/tell-verlag-version-21-dezember/schrift/sacramento.woff2) format("woff2");font-display:swap}
 .sk-tmm-marke{position:relative;display:inline-flex;flex-direction:column;align-items:flex-end;line-height:.85}
 .sk-tmm-marke .w{white-space:nowrap;font-size:clamp(80px,11vw,160px);font-weight:900;letter-spacing:-.05em;color:#ECE7E1;text-shadow:0 2px 0 #9b9088,0 10px 30px rgba(0,0,0,.45)}
 .sk-tmm-marke .pkt{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--rot);margin-left:.03em;box-shadow:0 0 26px rgba(211,58,31,.7)}
@@ -510,7 +510,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 }
 /* Regal als Bild (ab Tablet). Fächer vermessen am Bild 1536x1024: Spalten x 125/563/997, Breite 413; oben y 172-508, unten y 545-890 (Standfläche) */
 @media (min-width:481px){
-  .lt-regal{position:relative;display:block;aspect-ratio:1536/1024;padding:0;margin-bottom:clamp(20px,3vw,36px);background:url(/bilder/regal.webp) center/100% 100% no-repeat;border:0;border-image:none;box-shadow:none}
+  .lt-regal{position:relative;display:block;aspect-ratio:1536/1024;padding:0;margin-bottom:clamp(20px,3vw,36px);background:url(/tell-verlag-version-21-dezember/bilder/regal.webp) center/100% 100% no-repeat;border:0;border-image:none;box-shadow:none}
   .lt-regal .regal-platz{position:absolute;padding:0;width:26.9%;left:8.1%;top:16.8%;height:32.8%}
   .lt-regal .regal-platz:nth-child(3n+2){left:36.65%}
   .lt-regal .regal-platz:nth-child(3n){left:64.9%}
@@ -524,7 +524,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 /* Regal hoch (Handy), Bild 1024x1536: Spalten x 135/530, Breite 365; Reihen oben 228/625/990, Standfläche 590/950/1340 */
 @media (max-width:480px){
   .sk-frage{padding:18px 12px}
-  .lt-regal{position:relative;display:block;aspect-ratio:1024/1536;padding:0;width:100vw;max-width:520px;margin:0 0 28px 50%;translate:-50% 0;background:url(/bilder/regal-hoch.webp) center/100% 100% no-repeat;border:0;border-image:none;box-shadow:none}
+  .lt-regal{position:relative;display:block;aspect-ratio:1024/1536;padding:0;width:100vw;max-width:520px;margin:0 0 28px 50%;translate:-50% 0;background:url(/tell-verlag-version-21-dezember/bilder/regal-hoch.webp) center/100% 100% no-repeat;border:0;border-image:none;box-shadow:none}
   .lt-regal .regal-platz{position:absolute;padding:0;width:35.6%;left:13.2%;top:14.8%;height:23.6%}
   .lt-regal .regal-platz:nth-child(even){left:51.7%}
   .lt-regal .regal-platz:nth-child(n+3){top:40.7%;height:21.1%}
@@ -728,7 +728,7 @@ a.lt-buch:hover{border-color:rgba(241,239,235,.4)}
 
 /* Bühne v4: Vercel-Bild als Hintergrund, unser Cover passgenau auf dem gemalten Buch */
 .bk-buehne,.bk-buehne.links{display:block;aspect-ratio:1344/576;min-height:0;background:#1D1322;grid-template-columns:none}
-.bk-bild{position:absolute;inset:0;display:block;background:url(/bilder/buehne-hintergrund.webp) 0 0/100% 100% no-repeat}
+.bk-bild{position:absolute;inset:0;display:block;background:url(/tell-verlag-version-21-dezember/bilder/buehne-hintergrund.webp) 0 0/100% 100% no-repeat}
 .bk-cover{position:absolute;left:72.15%;top:10.9%;width:20.6%;height:80%;clip-path:polygon(0 2.4%,100% 0,100% 100%,0 96.9%);overflow:hidden;background:#111;transition:filter .3s}
 .bk-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .bk-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(255,255,255,.06)),linear-gradient(180deg,rgba(255,240,255,.10),transparent 25%)}

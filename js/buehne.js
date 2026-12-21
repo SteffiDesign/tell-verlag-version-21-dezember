@@ -1,7 +1,7 @@
 /* TELL Verlag: echte 3D-Bücher für Bücherseite, Buchseiten und Autoren.
    Jedes Element mit data-buch3d bekommt seine eigene kleine Bühne (eigene Leinwand).
    So passt jedes Buch immer ganz in seinen Rahmen und wird nie abgeschnitten.
-   data-cover="/bilder/..."  Cover-Bild (fehlt es oder steht data-tuch, liegt das Buch unter dem roten Tuch)
+   data-cover="/tell-verlag-version-21-dezember/bilder/..."  Cover-Bild (fehlt es oder steht data-tuch, liegt das Buch unter dem roten Tuch)
    data-farbe="#..."         Farbe von Einband und Rücken
    data-titel / data-autor   Schrift auf dem Buchrücken
    data-ruhig                ohne Mauszug (z. B. auf der Buchseite groß)

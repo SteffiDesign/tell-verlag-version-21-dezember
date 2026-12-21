@@ -1,20 +1,20 @@
 /* TELL Lesetest: sechs Fragen, sechs Lesetypen, Ergebnis mit Buchtipps und einem Bild zum Teilen (1080 × 1350, Instagram).
-   Daten: lesetest-daten.js (Nora). Ein Ergebnis lässt sich verlinken: /lesetest.html#voyeur */
+   Daten: lesetest-daten.js (Nora). Ein Ergebnis lässt sich verlinken: /tell-verlag-version-21-dezember/lesetest.html#voyeur */
 (function(){
   var T=window.LESETYPEN,F=window.LESEFRAGEN,app=document.getElementById("lt");
   if(!T||!F||!app) return;
   var TYPEN=Object.keys(T);
   var BUCH={ /* TELL-Titel: Cover und Buchseite */
-    "Nachleben":{c:"/bilder/cover-nachleben.jpg",u:"/buch/nachleben.html"},
-    "Durst":{c:"/bilder/cover-durst.jpg",u:"/buch/durst.html"},
-    "Das Followship-Prinzip":{c:"/bilder/cover-followship.jpg",u:"/buch/das-followship-prinzip.html"},
-    "Pommes zum Frühstück":{c:"/bilder/cover-pommes.jpg",u:"/buch/pommes-zum-fruehstueck.html"},
-    "Cottoncandycountry":{c:"",u:"/buch/cottoncandycountry.html"},
-    "Kleine Fluten":{c:"",u:"/buch/kleine-fluten.html"}
+    "Nachleben":{c:"/tell-verlag-version-21-dezember/bilder/cover-nachleben.jpg",u:"/tell-verlag-version-21-dezember/buch/nachleben.html"},
+    "Durst":{c:"/tell-verlag-version-21-dezember/bilder/cover-durst.jpg",u:"/tell-verlag-version-21-dezember/buch/durst.html"},
+    "Das Followship-Prinzip":{c:"/tell-verlag-version-21-dezember/bilder/cover-followship.jpg",u:"/tell-verlag-version-21-dezember/buch/das-followship-prinzip.html"},
+    "Pommes zum Frühstück":{c:"/tell-verlag-version-21-dezember/bilder/cover-pommes.jpg",u:"/tell-verlag-version-21-dezember/buch/pommes-zum-fruehstueck.html"},
+    "Cottoncandycountry":{c:"",u:"/tell-verlag-version-21-dezember/buch/cottoncandycountry.html"},
+    "Kleine Fluten":{c:"",u:"/tell-verlag-version-21-dezember/buch/kleine-fluten.html"}
   };
   /* Bild je Typ: das Lesezeichen aus Frage 2 */
   var Z2=F[1].a.map(function(x){return x[0]});
-  function symbol(typ){return "/bilder/lesetest/f2-"+(Z2.indexOf(typ)+1)+".webp"}
+  function symbol(typ){return "/tell-verlag-version-21-dezember/bilder/lesetest/f2-"+(Z2.indexOf(typ)+1)+".webp"}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
   var punkte,antworten,nr;
@@ -22,7 +22,7 @@
   function weg(){
     var von="";try{von=new URL(document.referrer).origin}catch(e){}
     if(von===location.origin&&history.length>1){history.back();return}
-    try{window.top.location.href="/"}catch(e){location.href="/"}
+    try{window.top.location.href="/tell-verlag-version-21-dezember/"}catch(e){location.href="/tell-verlag-version-21-dezember/"}
   }
   function neu(){punkte={};TYPEN.forEach(function(k){punkte[k]=0});antworten=[];nr=0}
 
@@ -49,7 +49,7 @@
       '<div class="lt-balken" aria-hidden="true"><span style="width:'+(nr/F.length*100)+'%"></span></div>'+
       '<h2 id="lt-q" tabindex="-1">'+esc(q.f)+'</h2>'+
       '<div class="lt-antworten lt-regal" role="group" aria-labelledby="lt-q">'+q.a.map(function(a,i){
-        return '<button type="button" class="lt-a regal-platz" data-typ="'+a[0]+'" style="--i:'+i+'"><span class="ding"><img src="/bilder/lesetest/f'+(nr+1)+'-'+(i+1)+'.webp" alt="" width="360" height="360"></span><span class="brett" aria-hidden="true"></span><span class="schild">'+esc(a[1])+'</span></button>'}).join("")+'</div></div>';
+        return '<button type="button" class="lt-a regal-platz" data-typ="'+a[0]+'" style="--i:'+i+'"><span class="ding"><img src="/tell-verlag-version-21-dezember/bilder/lesetest/f'+(nr+1)+'-'+(i+1)+'.webp" alt="" width="360" height="360"></span><span class="brett" aria-hidden="true"></span><span class="schild">'+esc(a[1])+'</span></button>'}).join("")+'</div></div>';
     [].slice.call(app.querySelectorAll(".lt-a")).forEach(function(b){b.addEventListener("click",function(){
       b.classList.add("gewaehlt");
       punkte[b.dataset.typ]++;antworten.push(b.dataset.typ);
@@ -106,7 +106,7 @@
         var kann=navigator.canShare&&navigator.canShare({files:[datei]});
         if(!kann){knopf.textContent="Link kopieren"}
         knopf.addEventListener("click",function(){
-          var link=location.origin+"/lesetest.html#"+typ,text="Ich bin "+t.name+". Und Du? "+link;
+          var link=location.origin+"/tell-verlag-version-21-dezember/lesetest.html#"+typ,text="Ich bin "+t.name+". Und Du? "+link;
           if(kann){navigator.share({files:[datei],text:text}).catch(function(){})}
           else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){knopf.textContent="Link kopiert ✓"})}
         });
@@ -118,7 +118,7 @@
   function lade(src){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src})}
   function karte(typ){
     var t=T[typ],W=1080,H=1350,m=96;
-    return Promise.all([lade(symbol(typ)),lade("/bilder/tell-logo.png"),document.fonts?document.fonts.load("800 100px Archivo"):0]).then(function(r){
+    return Promise.all([lade(symbol(typ)),lade("/tell-verlag-version-21-dezember/bilder/tell-logo.png"),document.fonts?document.fonts.load("800 100px Archivo"):0]).then(function(r){
       var sym=r[0],logo=r[1],c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
       g.fillStyle="#1D1320";g.fillRect(0,0,W,H);
       var rg=g.createRadialGradient(W*.78,H*.7,20,W*.78,H*.7,W*.75);rg.addColorStop(0,"rgba(211,58,31,.30)");rg.addColorStop(1,"rgba(211,58,31,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);

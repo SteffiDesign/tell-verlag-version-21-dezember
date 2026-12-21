@@ -1,4 +1,4 @@
-// Kino-Bereich auf Startseite D (21.12.): läuft in /kino-welten.html (eingebettet).
+// Kino-Bereich auf Startseite D (21.12.): läuft in /tell-verlag-version-21-dezember/kino-welten.html (eingebettet).
 // Jede Welt ist ein Film: erst Buch und Text, dann läuft die Welt von Startseite A von selbst ab, ohne Scrollen.
 // Pfeile, Kapitel und Pause unten; die Seite drumherum sagt per Nachricht, ob der Bereich zu sehen ist.
 (function(){
