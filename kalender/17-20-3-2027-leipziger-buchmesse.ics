@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TELL Verlag//Termine//DE
+BEGIN:VEVENT
+UID:17-20-3-2027-leipziger-buchmesse@tell-verlag.de
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270321
+SUMMARY:Leipziger Buchmesse
+LOCATION:Leipzig
+DESCRIPTION:Wir sind auf der Leipziger Buchmesse. Komm vorbei und blätter in unseren Büchern\, bevor sie im Laden liegen.
+URL:https://tell-verlag.de/events.html
+END:VEVENT
+END:VCALENDAR

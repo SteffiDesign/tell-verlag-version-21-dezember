@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TELL Verlag//Termine//DE
+BEGIN:VEVENT
+UID:17-03-2027-doppellesung-roesler-probsthayn@tell-verlag.de
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Berlin:20270317T200000
+DTEND;TZID=Europe/Berlin:20270317T220000
+SUMMARY:Doppellesung Rösler/Probsthayn
+LOCATION:Lottas Kaufladen\, Erich-Köhn-Straße 68\, Leipzig
+DESCRIPTION:Alexander Rösler und Lou A. Probsthayn lesen an einem Abend aus ihren Romanen\, mitten in der Messewoche.
+URL:https://lottas-kaufladen-1.jimdosite.com
+END:VEVENT
+END:VCALENDAR

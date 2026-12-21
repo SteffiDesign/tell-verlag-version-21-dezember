@@ -1,0 +1,1290 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pommes zum Frühstück</title>
+<link rel="stylesheet" href="/schrift/pommes.css">
+<style>
+/* Version 11 · Welt: ein Tag im Leben einer Alleinerziehenden, von 05:47 bis zum Nachtisch.
+   Der Himmel hinter der Seite läuft beim Scrollen von Nacht über Morgen und Tag zurück in die Nacht.
+   Farben und Schriften stammen von stefaniedellmann.de. */
+:root{
+  color-scheme:light;
+  --papier:#f8f7fb; --weiss:#ffffff;
+  --flieder:#a99bee; --flieder-hell:#c9c0f2; --flieder-hauch:#efecfb; --flieder-tief:#7a6bc9;
+  --rose:#f3cedc; --apricot:#f2cfa8; --mint:#cbdddd; --himmel:#d8e7f1; --pommes:#f6e3ae;
+  --nacht:#211d33; --nacht-haus:#2a2545;
+  --tinte:#2f2b3c; --tinte-leise:#6c6680; --strich:#2f2b3c;
+  --lime:#b8d62b; --lime-hauch:#b8d62b2e; --haar:#7a6bc924;
+  --schatten:0 1px 2px #3c326e0d,0 8px 18px #3c326e12,0 26px 52px #3c326e1a;
+  --schatten-klein:0 1px 2px #3c326e0d,0 6px 14px #3c326e0f,0 18px 34px #3c326e14;
+  --schrift-gross:"Fraunces",Georgia,"Times New Roman",serif;
+  --schrift-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --schrift-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --breite:1180px;
+  /* werden beim Scrollen vom Skript gesetzt */
+  --tag:0; --auf-himmel:#f6f3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth}
+body{background:var(--nacht);color:var(--tinte);font-family:var(--schrift-text);font-weight:300;font-size:1.05rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+.seite{position:relative;overflow-x:clip;z-index:1}
+.rand{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(18px,4vw,28px);position:relative}
+
+/* ── Der Himmel: feste Ebene hinter allem ── */
+.himmel{position:fixed;inset:0;z-index:0;background:var(--nacht);overflow:hidden;pointer-events:none}
+.himmel .farbe{position:absolute;border-radius:50%;filter:blur(70px);opacity:calc(var(--tag)*.7);animation:treiben 40s ease-in-out infinite alternate}
+.himmel .farbe:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:var(--himmel)}
+.himmel .farbe:nth-child(2){width:44vmax;height:44vmax;right:-16vmax;top:8vmax;background:var(--rose);animation-delay:-14s}
+.himmel .farbe:nth-child(3){width:40vmax;height:40vmax;left:16vmax;bottom:-20vmax;background:var(--apricot);animation-delay:-24s}
+.himmel .farbe:nth-child(4){width:34vmax;height:34vmax;right:8vmax;bottom:-10vmax;background:var(--mint);animation-delay:-6s}
+@keyframes treiben{to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+.sterne{position:absolute;inset:0;opacity:calc(1 - var(--tag)*1.6)}
+.sterne i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:funkeln 4s ease-in-out infinite alternate}
+.sterne i.gross{width:3px;height:3px;box-shadow:0 0 6px 1px #ffffff80}
+@keyframes funkeln{from{opacity:.15}to{opacity:.95}}
+.schnuppe{position:absolute;top:14%;left:64%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#ffffff00);transform:rotate(-24deg);opacity:0;animation:schnuppe 11s ease-in infinite}
+.schnuppe.zwei{top:38%;left:30%;animation-delay:-5s;animation-duration:17s}
+@keyframes schnuppe{0%,90%{opacity:0;translate:0 0}92%{opacity:1}100%{opacity:0;translate:-280px 125px}}
+
+/* ── Eigener Mauszeiger: eine Pommes, die Krümel verliert (nachts Sternenstaub) ── */
+.eigener-zeiger,.eigener-zeiger a,.eigener-zeiger button,.eigener-zeiger summary{cursor:none}
+.eigener-zeiger input{cursor:text}
+.zeiger{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;width:0;height:0;transition:opacity .2s}
+.zeiger::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #ffffff66,0 0 14px 2px #b8d62bb3;transition:transform .22s cubic-bezier(.3,1.6,.4,1)}
+.zeiger.greift::before{transform:scale(2.1)}
+.zeiger.tunkt::before{transform:scale(.7)}
+.zeiger.weg{opacity:0!important}
+.zeiger::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#b8d62b40,#b8d62b14 45%,transparent 70%);pointer-events:none}
+.kruemel-schicht{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.kruemel-schicht i{position:absolute;width:6px;height:5px;margin:-3px;border-radius:2px;background:var(--apricot);box-shadow:0 1px 0 #d9a86a;animation:kruemeln .95s ease-out forwards}
+.kruemel-schicht i:nth-child(odd){background:var(--pommes)}
+.kruemel-schicht i.stern{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #ffffffb3,0 0 14px 4px #b8d62b66}
+.kruemel-schicht i.stern.tag{background:var(--lime);box-shadow:0 0 7px 2px #b8d62b99,0 0 12px 4px #a99bee80}
+@keyframes kruemeln{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
+.mond{position:absolute;top:13vh;left:50vw;width:clamp(58px,7vw,96px);aspect-ratio:1;opacity:calc(1 - var(--tag)*2);--sichel:inset -18px 7px 0 0 #fbf8ff}
+.mond::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:var(--sichel);filter:drop-shadow(0 0 6px #ffffffb3) drop-shadow(0 0 14px #c9c0f299)}
+.mond::before{content:"";position:absolute;left:50%;top:50%;width:560%;aspect-ratio:1;translate:-38% -46%;border-radius:50%;background:radial-gradient(circle closest-side,#efeaff59 0%,#c9c0f233 30%,#a99bee1a 60%,transparent 96%);animation:mondschein 7s ease-in-out infinite alternate}
+@keyframes mondschein{from{opacity:.65;scale:.94}to{opacity:1;scale:1.06}}
+.sonne{position:absolute;left:0;top:0;width:clamp(300px,46vw,680px);aspect-ratio:1;border-radius:50%;opacity:0;will-change:transform;background:radial-gradient(circle,#fffbea 0%,#fbeec2 9%,#f6e3aee6 17%,#f4d7abb3 27%,#f2cfa866 40%,#f2cfa82e 54%,transparent 70%)}
+.sonne::before,.sonne::after{content:"";position:absolute;inset:-12%;border-radius:50%;filter:blur(7px);-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 22%,transparent 68%);mask-image:radial-gradient(circle,transparent 12%,#000 22%,transparent 68%)}
+.sonne::before{background:repeating-conic-gradient(from 0deg,#f6e3ae73 0deg 5deg,transparent 5deg 17deg);animation:strahlen 120s linear infinite}
+.sonne::after{background:repeating-conic-gradient(from 8deg,#f2cfa859 0deg 3deg,transparent 3deg 23deg);animation:strahlen 170s linear infinite reverse}
+@keyframes strahlen{to{transform:rotate(360deg)}}
+
+/* ── Schrift ── */
+h1,h2,h3{font-family:var(--schrift-gross);font-weight:300;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;color:var(--tinte)}
+h2{font-size:clamp(1.9rem,3.6vw,3.1rem)}
+h3{font-size:clamp(1.2rem,1.85vw,1.5rem);line-height:1.22}
+p{color:var(--tinte-leise);max-width:62ch}
+p strong{color:var(--tinte);font-weight:500}
+em{font-family:var(--schrift-gross);font-style:italic;font-weight:300}
+.schild{display:block;font-size:.71rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--flieder-tief)}
+.schild b{font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:6px}
+.nacht{--tinte:#f6f3ff;--tinte-leise:#d3ccef}
+.nacht .schild{color:var(--flieder-hell)}
+.zeichnung{filter:url(#weissweg)}
+.zeichnung.hell{filter:url(#hellweg)}
+.kritzel{filter:url(#wackel);overflow:visible}
+.kritzel *{vector-effect:non-scaling-stroke}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;background:var(--lime);color:#2f2b3c;border:0;border-radius:100px;cursor:pointer;padding:15px 28px;font:500 .95rem var(--schrift-text);text-decoration:none;box-shadow:0 10px 26px #b8d62b52;transition:transform .28s,box-shadow .28s}
+.knopf:hover{transform:translateY(-2px);box-shadow:0 16px 32px #b8d62b66}
+.knopf.klein{padding:10px 20px;font-size:.88rem;box-shadow:none}
+.knopf.still{background:var(--weiss);box-shadow:var(--schatten-klein)}
+.leiser-link{font-size:.95rem;font-weight:400;color:var(--tinte);text-decoration:underline;text-decoration-color:var(--flieder);text-underline-offset:5px;text-decoration-thickness:1px}
+.leiser-link:hover{text-decoration-color:var(--lime);text-decoration-thickness:2px}
+
+/* ── Kopfzeile mit der Uhr ── */
+.kopf{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--auf-himmel);transition:color .4s}
+.kopf .rand{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.marke{font-family:var(--schrift-gross);font-size:1.2rem;font-weight:400;text-decoration:none;white-space:nowrap}
+.uhr{display:flex;align-items:center;gap:9px;font:500 .95rem var(--schrift-text);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.uhr svg{width:26px;height:26px}
+.uhr circle{fill:none;stroke:currentColor;stroke-width:1.6}
+.uhr line{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transform-origin:14px 14px}
+.uhr #zeiger-m{stroke:var(--lime);stroke-width:1.6}
+
+/* ── 05:47 · Anfang in der Nacht ── */
+.anfang{padding-block:clamp(30px,6vw,70px) clamp(30px,5vw,60px)}
+.anfang .rand{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,70px);align-items:center}
+.anfang h1{font-size:clamp(2.7rem,7.2vw,5.4rem);line-height:1.02;margin-top:18px}
+.zeile{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.zeile>span{display:inline-block;animation:hoch 1s cubic-bezier(.2,.8,.2,1) both}
+.zeile:nth-child(2)>span{animation-delay:.09s}.zeile:nth-child(3)>span{animation-delay:.18s}.zeile:nth-child(4)>span{animation-delay:.27s}
+@keyframes hoch{from{transform:translateY(108%)}}
+.zeile.versetzt{padding-left:clamp(18px,6vw,84px)}
+.welle-unter{position:relative;white-space:nowrap}
+.welle-unter svg{position:absolute;left:-3%;bottom:-.13em;width:106%;height:.28em;overflow:visible}
+.welle-unter path{fill:none;stroke:var(--lime);stroke-width:7;stroke-linecap:round;stroke-dasharray:330;animation:ziehen 1.1s .75s ease-out both}
+@keyframes ziehen{from{stroke-dashoffset:330}}
+.vorspann{font-size:clamp(1.08rem,1.45vw,1.24rem);line-height:1.65;margin-top:26px;max-width:32em}
+.scrollzeichen{display:inline-flex;align-items:center;gap:14px;margin-top:36px;font-size:.71rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--tinte-leise)}
+.scrollzeichen .maus{position:relative;width:26px;height:42px;border:1.5px solid currentColor;border-radius:14px;flex:none}
+.scrollzeichen .maus i{position:absolute;left:50%;top:8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:scrollpunkt 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes scrollpunkt{0%{transform:translateY(0);opacity:0}20%{opacity:1}75%{transform:translateY(19px);opacity:1}100%{transform:translateY(22px);opacity:0}}
+.runter{display:inline-flex;align-items:center;gap:10px}
+.runter i{display:inline-block;font-style:normal;animation:nicken 2.2s ease-in-out infinite}
+@keyframes nicken{50%{transform:translateY(6px)}}
+
+.handy-kipp{justify-self:center;width:min(100%,290px);transition:transform .25s ease-out}
+.handy{aspect-ratio:29/58;border-radius:44px;padding:11px;background:#15122280;border:1.5px solid #ffffff2e;transform:rotate(5deg);animation:schweben 7s ease-in-out infinite alternate;box-shadow:0 0 90px 10px #a99bee59,0 40px 80px #00000066}
+@keyframes schweben{to{transform:rotate(3deg) translateY(-12px)}}
+.handy .bild{height:100%;border-radius:34px;background:linear-gradient(160deg,#6f62b8,#a99bee 55%,#f3cedc);padding:30px 14px 14px;display:flex;flex-direction:column;gap:7px;overflow:hidden;color:#fff;position:relative}
+.handy .bild>*{position:relative;z-index:1}
+.handy .tapete{position:absolute;z-index:0;left:9%;top:21%;width:86%;max-width:none;opacity:.62;transform:rotate(-8deg)}
+.h-zeit{font:300 3.6rem/1 var(--schrift-gross);text-align:center;font-variant-numeric:tabular-nums}
+.h-tag{text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:auto}
+.meldung{background:#ffffffd9;color:#2f2b3c;border-radius:16px;padding:10px 13px;font-size:.78rem;line-height:1.35;font-weight:400;animation:rein .38s cubic-bezier(.2,.9,.3,1.4) both}
+.meldung b{display:block;font-weight:600;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.meldung:nth-of-type(1){animation-delay:.5s}.meldung:nth-of-type(2){animation-delay:.72s}.meldung:nth-of-type(3){animation-delay:.94s}.meldung:nth-of-type(4){animation-delay:1.16s}
+.meldung.licht{background:var(--lime);animation-delay:1.5s;font-family:var(--schrift-gross);font-size:.98rem;box-shadow:0 0 30px #b8d62b80}
+@keyframes rein{from{opacity:0;transform:translateY(24px) scale(.94)}}
+
+/* ── Übergänge zwischen den Tageszeiten ── */
+.wechsel{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;color:var(--auf-himmel);transition:color .4s;padding-block:60px}
+.wechsel .gross{font:300 clamp(4.5rem,17vw,12rem)/1 var(--schrift-gross);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wechsel p{color:inherit;font:italic 300 clamp(1.2rem,2.6vw,1.9rem)/1.3 var(--schrift-gross);margin:14px auto 0;max-width:20em;padding-inline:20px}
+.tapser{position:absolute;inset:0;pointer-events:none}
+.tapser svg{position:absolute;width:clamp(15px,2vw,22px);height:auto;margin:-14px 0 0 -9px;fill:currentColor;opacity:0}
+.tapser.los svg{animation:tapsen 8s infinite both}
+@keyframes tapsen{0%{opacity:0;transform:var(--dreh) scale(.4)}2.5%{opacity:.8;transform:var(--dreh) scale(1.25)}5%{transform:var(--dreh) scale(1)}48%{opacity:.6}68%,100%{opacity:0;transform:var(--dreh) scale(1)}}
+.wechsel>div:not(.tapser):not(.haeuser){position:relative;z-index:1}
+.haeuser{position:absolute;left:0;right:0;bottom:-2px;height:clamp(150px,24vw,260px)}
+.haeuser svg{width:100%;height:100%;display:block}
+.haeuser .haus{fill:var(--nacht-haus)}
+.haeuser .fenster{fill:#ffffff14}
+.haeuser .fenster.an{fill:#ffffff14}
+.haeuser.los .fenster.an{animation:licht-an .8s ease-out both}
+@keyframes licht-an{to{fill:var(--pommes);filter:drop-shadow(0 0 5px #f6e3aecc)}}
+
+/* ── 06:40 · Küchentisch ── */
+.szene{padding-block:clamp(40px,7vw,100px)}
+.szene-kopf{max-width:36em}
+.szene-kopf h2{margin-top:14px}
+.nur-finger{display:none}
+@media (hover:none),(pointer:coarse){.nur-maus{display:none}.nur-finger{display:inline}}
+.szene-kopf p{margin-top:16px}
+.tisch-flaeche{position:relative;max-width:920px;margin:clamp(26px,4vw,50px) auto 0}
+.tisch{position:relative;background:linear-gradient(140deg,#fff,#f4f0fb);border-radius:46% 54% 50% 50%/52% 46% 54% 48%;box-shadow:var(--schatten),inset 0 0 0 10px #ffffff,inset 0 0 0 11px var(--haar);padding:clamp(34px,6vw,70px) clamp(24px,5vw,60px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(4px,1.6vw,18px);transform:rotate(var(--tischdreh,-1.5deg));will-change:transform}
+.ding{position:relative;z-index:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:22px;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.ding svg{width:clamp(110px,16vw,190px);height:auto;transition:filter .3s}
+.ding span{font:italic 300 .95rem var(--schrift-gross);color:var(--tinte-leise);white-space:nowrap}
+.ding:hover{transform:rotate(0) translateY(-6px) scale(1.04)}
+.ding.gewaehlt{transform:rotate(0) scale(1.1);animation:hopsen .55s ease}
+@keyframes hopsen{35%{transform:rotate(-4deg) scale(1.16) translateY(-16px)}70%{transform:rotate(2deg) scale(1.08)}}
+.tisch::after{content:"";position:absolute;inset:12%;pointer-events:none;background:radial-gradient(circle,var(--apricot) 0 2px,transparent 3px) 12% 78%/90px 70px,radial-gradient(circle,var(--pommes) 0 2.5px,transparent 3.5px) 70% 20%/130px 110px;opacity:.8}
+.ding.gewaehlt svg{filter:url(#wackel) drop-shadow(0 10px 14px #b8d62b80)}
+.ding.gewaehlt span{color:var(--tinte);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:4px}
+.kritzel .l{fill:none;stroke:var(--strich);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kritzel .f{fill:#fff;stroke:var(--strich);stroke-width:2.4;stroke-linejoin:round}
+.kritzel .d{fill:none;stroke:var(--strich);stroke-width:1.3;stroke-linecap:round}
+.dampf path{fill:none;stroke:#9a94ad;stroke-width:2;stroke-linecap:round;animation:dampfen 3.4s ease-in-out infinite}
+.dampf path:nth-child(2){animation-delay:-1.1s}.dampf path:nth-child(3){animation-delay:-2.2s}
+@keyframes dampfen{0%{opacity:0;transform:translateY(8px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+.blase{position:absolute;z-index:6;left:0;top:0;width:min(350px,90%);padding:16px 22px 20px}
+.blase::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border:2.6px solid var(--strich);border-radius:28px 34px 26px 36px/30px 26px 34px 28px;filter:url(#wackel);box-shadow:7px 9px 0 #2f2b3c1a}
+.blase .woher{font:600 1.1rem/1 var(--schrift-hand);color:var(--flieder-tief)}
+.blase h3{font:600 clamp(1.6rem,2.4vw,1.9rem)/1.05 var(--schrift-hand);letter-spacing:0;margin-top:2px}
+.blase p{color:var(--tinte);font-size:.93rem;line-height:1.5;margin-top:8px}
+.blase.plopp{animation:plopp .42s cubic-bezier(.3,1.8,.4,1)}
+@keyframes plopp{from{opacity:0;scale:.5;rotate:-6deg}}
+
+/* ── 07:55 · Im Auto ── */
+.auto .rand{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:center}
+.auto .knopf{margin-top:26px}
+.scheibe{position:relative}
+.scheibe>svg{display:block;width:100%;height:auto}
+.pendel{transform-origin:300px 66px;animation:pendeln 3.2s ease-in-out infinite alternate}
+@keyframes pendeln{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.regen path{fill:none;stroke:#7a6bc9;stroke-width:1.6;stroke-linecap:round;opacity:.55;animation:regnen 1.7s linear infinite}
+@keyframes regnen{from{transform:translateY(-60px)}to{transform:translateY(300px)}}
+.wischer{transform-origin:300px 318px;animation:wischen 5.5s ease-in-out infinite}
+@keyframes wischen{0%,52%{transform:rotate(-64deg)}68%{transform:rotate(60deg)}84%,100%{transform:rotate(-64deg)}}
+
+
+/* ── Atemraum: legt sich über alles, der Rest verschwimmt ── */
+.atemraum{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;border:0;padding:0;font:inherit;color:#2f2b3c;cursor:pointer;background:#f8f7fb99;-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;overflow:hidden;width:100%}
+.atemraum.offen{opacity:1;visibility:visible;transition:opacity .7s ease}
+.atemraum .kugel{position:relative;width:min(58vmin,400px);aspect-ratio:1;display:grid;place-items:center}
+.atemraum .kern{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 38%,#ffffff,#e6f39a 45%,var(--lime) 78%);box-shadow:0 0 90px 30px #b8d62b66,0 0 220px 90px #a99bee4d;transform:scale(.5);transition:transform 5s cubic-bezier(.45,.05,.4,1)}
+.atemraum.ein .kern{transform:scale(1);transition-duration:4s}
+.atemraum .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--lime);opacity:0;transform:scale(.5)}
+.atemraum.offen .ring{animation:atemringe 4.5s ease-out infinite}
+.atemraum.offen .ring:nth-child(3){animation-delay:1.5s}
+.atemraum.offen .ring:nth-child(4){animation-delay:3s}
+@keyframes atemringe{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.atemraum .wort{position:relative;font:italic 300 clamp(2.4rem,9vmin,4.6rem)/1 var(--schrift-gross)}
+.atemraum .stand{position:absolute;left:0;right:0;bottom:calc(10vh + env(safe-area-inset-bottom,0px));text-align:center;font-size:.95rem;color:#2f2b3c;padding-inline:20px}
+.atemraum .stand small{display:block;font-size:.82rem;opacity:.65;margin-top:6px}
+.atemzu{overflow:hidden}
+.knopf.pulst{animation:knopfpuls 2.4s ease-out infinite}
+@keyframes knopfpuls{0%{box-shadow:0 0 0 0 #b8d62bb3,0 10px 26px #b8d62b52}70%,100%{box-shadow:0 0 0 20px #b8d62b00,0 10px 26px #b8d62b52}}
+
+/* ── 12:30 · Kühlschranktür ── */
+.kuehl .rand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:clamp(10px,3vw,40px);align-items:end}
+.kuehl .szene-kopf{grid-column:1/-1}
+.kuehlschrank{margin-top:clamp(24px,4vw,44px);display:grid;gap:10px;min-width:0}
+.fach{position:relative;background:linear-gradient(100deg,#ffffff 0%,#fbfaff 60%,#ece8f8 100%);box-shadow:var(--schatten),inset 0 0 0 1px #ffffff,inset -8px 0 18px #3c326e0f;padding:clamp(22px,4vw,46px) clamp(16px,3.4vw,40px) clamp(26px,4vw,50px) clamp(36px,6vw,78px)}
+.fach.oben{border-radius:36px 36px 10px 10px;padding-block:clamp(18px,3vw,30px)}
+.fach.tuer{border-radius:10px 10px 36px 36px}
+.fach::before{content:"";position:absolute;left:clamp(12px,2vw,26px);top:14%;bottom:14%;width:clamp(9px,1.1vw,13px);border-radius:10px;background:linear-gradient(90deg,#d9d2f5,#f4f1fd 45%,#c9c0f2);box-shadow:2px 3px 6px #3c326e26}
+.buchstaben{position:relative;display:flex;flex-wrap:wrap;gap:4px 10px;min-height:64px;align-items:center}
+.buchstabe{font:800 clamp(2.4rem,6vw,3.6rem)/1 var(--schrift-text);color:var(--f);text-shadow:0 2px 0 #ffffffcc,0 5px 8px #3c326e40;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:inline-block;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg));transition:scale .2s;position:relative;z-index:3}
+.buchstabe:active{cursor:grabbing;scale:1.18}
+.kram{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(12px,3vw,34px);margin-top:14px}
+.polaroid{background:#fff;padding:8px 8px 4px;box-shadow:0 2px 3px #3c326e1a,0 10px 20px #3c326e26;transform:rotate(-5deg);width:clamp(92px,13vw,130px);text-align:center}
+.polaroid img{display:block;width:100%;height:auto;background:var(--himmel)}
+.polaroid span,.einkauf,.kitazettel{font-family:var(--schrift-hand);color:#2f2b3c}
+.polaroid span{font-size:1.35rem;line-height:1.3}
+.einkauf{background:#fffdf0;padding:12px 18px 14px;font-size:1.3rem;line-height:1.25;box-shadow:0 2px 3px #3c326e1a,0 8px 16px #3c326e1f;transform:rotate(4deg);clip-path:polygon(0 0,100% 0,100% 94%,88% 100%,74% 95%,60% 100%,44% 95%,30% 100%,14% 95%,0 100%)}
+.einkauf s{opacity:.5}
+.kitazettel{background:var(--mint);padding:12px 16px;font-size:1.25rem;line-height:1.2;max-width:11em;box-shadow:0 2px 3px #3c326e1a,0 8px 16px #3c326e1f;transform:rotate(-2deg)}
+.kitazettel b{display:block;font-weight:600;font-size:1.4rem}
+.zettelwand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(8px,1.4vw,16px)}
+.notiz:nth-child(3n){margin-top:12px;margin-bottom:-12px}.notiz:nth-child(4n+1){margin-left:-6px;margin-right:6px}
+.js .kuehlschrank.da .notiz{animation:baumeln 1.3s ease-out both;transform-origin:50% 0}
+@keyframes baumeln{0%{rotate:9deg}30%{rotate:-6deg}55%{rotate:4deg}78%{rotate:-2deg}100%{rotate:0deg}}
+.notiz{position:relative;text-align:left;border:0;cursor:pointer;font:inherit;color:#2f2b3c;background:var(--farbe,#fff);padding:26px 16px 16px;border-radius:3px 12px 4px 10px;box-shadow:0 2px 3px #3c326e1a,0 10px 20px #3c326e1a;transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.3,1.4,.4,1),box-shadow .3s;min-width:0;display:flex;flex-direction:column;gap:4px}
+.notiz::before{content:"";position:absolute;left:50%;top:-7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--magnet,var(--flieder)) 55%);box-shadow:0 3px 5px #3c326e40}
+.notiz .kap{font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.notiz .titel{font:400 clamp(.98rem,1.5vw,1.25rem)/1.2 var(--schrift-gross);overflow-wrap:break-word}
+.notiz .wofuer{font-size:.84rem;line-height:1.4;margin-top:4px;opacity:.82}
+.notiz .inhalt{position:absolute;z-index:1;top:calc(100% - 4px);left:0;width:min(320px,82vw);padding:16px 18px 18px;background:var(--farbe,#fff);border-top:1.5px dashed #2f2b3c33;border-radius:0 3px 12px 10px;box-shadow:0 14px 24px #3c326e33,0 30px 50px #3c326e26;font-size:.95rem;line-height:1.55;text-align:left;transform-origin:50% 0;transform:perspective(700px) rotateX(-92deg);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.3,1.5,.4,1),opacity .25s,visibility 0s .45s;pointer-events:none}
+.zettelwand .notiz:nth-child(4n+3) .inhalt,.zettelwand .notiz:nth-child(4n) .inhalt{left:auto;right:0}
+.notiz.offen .inhalt{transform:perspective(700px) rotateX(0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.3,1.5,.4,1),opacity .25s}
+@media (hover:hover) and (pointer:fine){
+  .notiz:hover{z-index:6}
+  .notiz:hover .inhalt{transform:perspective(700px) rotateX(0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.3,1.5,.4,1),opacity .25s}
+}
+.notiz:hover{transform:rotate(0) translateY(-4px)}
+.notiz.offen{transform:rotate(0) scale(1.02);box-shadow:0 4px 6px #3c326e1f,0 22px 44px #3c326e33;z-index:7;--magnet:var(--lime)}
+.lehnt{position:relative;justify-self:center;width:min(100%,220px);margin-bottom:-10px}
+.lehnt::before{content:"";position:absolute;inset:14% -14% 0 -6%;background:var(--flieder-hell);opacity:.5;border-radius:58% 42% 46% 54%/46% 32% 68% 54%;animation:atmen 9s ease-in-out infinite alternate}
+@keyframes atmen{to{border-radius:44% 56% 58% 42%/52% 44% 56% 48%;transform:rotate(4deg)}}
+.lehnt img{position:relative;display:block;width:100%;transform:rotate(-5deg)}
+
+/* ── 16:20 · Achterbahn ── */
+.bahn{padding-block:clamp(40px,7vw,100px) clamp(20px,4vw,50px)}
+.strecke{position:relative;height:clamp(270px,34vw,430px);margin-top:clamp(10px,2vw,24px)}
+.strecke svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.strecke .spur{fill:none;stroke:var(--flieder-hell);stroke-width:5;stroke-linecap:round}
+.strecke .stuetzen{fill:none;stroke:var(--flieder-hell);stroke-width:1.5;opacity:.75}
+.strecke .gefahren{fill:none;stroke:var(--flieder-tief);stroke-width:5;stroke-linecap:round}
+/* dieselbe Wagenform fährt auch unten am Bildrand durch den ganzen Tag */
+.wagen-form .dutt{fill:var(--strich)}
+.wagen-form .kiste{fill:var(--lime);stroke:var(--strich);stroke-width:2;stroke-linejoin:round}
+.wagen-form .rad,.wagen-form .kopf{fill:#fff;stroke:var(--strich);stroke-width:2}
+.wagen-form .arm{fill:none;stroke:var(--strich);stroke-width:2.2;stroke-linecap:round}
+.wagen-form .cape{fill:var(--apricot);stroke:var(--strich);stroke-width:1.5;stroke-linejoin:round}
+.strecke .marke-text{position:absolute;font:500 clamp(1.15rem,2vw,1.5rem)/1.1 var(--schrift-hand);color:var(--tinte);white-space:nowrap;transform:translate(-50%,0) scale(.9);opacity:.28;transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.4,1)}
+.strecke .marke-text.an{opacity:1;transform:translate(-50%,0) scale(1.08) rotate(-3deg)}
+
+/* ── 18:10 · Warum es dieses Buch gibt ── */
+.frage-block{max-width:54em}
+.frage-block p{margin-top:16px;max-width:36em}
+.frage{font-style:italic;font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.06;margin-top:clamp(18px,3vw,30px);max-width:15em}
+.frage+p{margin-top:clamp(18px,3vw,30px)}
+.anders{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,110px);align-items:center;margin-top:clamp(60px,9vw,120px)}
+.stapel{position:relative;justify-self:center;width:min(62%,290px);margin-block:30px}
+.stapel .grau{position:absolute;inset:0;border-radius:3%;background:linear-gradient(135deg,#ebe9f0,#cdc9d6);box-shadow:0 2px 4px #3c326e1f,0 16px 30px #3c326e26;transition:transform 1s cubic-bezier(.3,1.3,.4,1)}
+.stapel .grau::after{content:"";position:absolute;left:12%;right:30%;top:22%;height:30%;background:repeating-linear-gradient(#b9b4c6 0 5px,transparent 5px 16px);opacity:.6}
+.stapel .grau span{position:absolute;font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#77718a;white-space:nowrap}
+.stapel .g1 span{left:7%;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
+.stapel .g2 span{left:12%;top:4%}
+.stapel .g3 span{right:7%;top:50%;writing-mode:vertical-rl;transform:translateY(-50%)}
+.stapel .g1{transform:translate(-40%,5%) rotate(-15deg)}
+.stapel .g2{transform:translate(-5%,-11%) rotate(-5deg)}
+.stapel .g3{transform:translate(38%,4%) rotate(12deg)}
+.stapel .g2{transition-delay:.12s}.stapel .g3{transition-delay:.24s}
+.stapel .buch{width:100%}
+.stapel .buch::before{display:none}
+.js .stapel:not(.los) .grau{transform:none}
+.js .stapel:not(.los) .buch{opacity:0}
+.stapel.los .buch{animation:landen 1s .5s cubic-bezier(.3,1.5,.4,1) both}
+@keyframes landen{from{opacity:0;transform:translateY(-90px) rotate(-12deg) scale(1.18)}30%{opacity:1}to{opacity:1;transform:none}}
+.anders h2{max-width:13em}
+.streich{list-style:none;display:grid;gap:clamp(18px,2.6vw,28px);margin-top:clamp(24px,4vw,40px)}
+.streich s{position:relative;display:inline-block;text-decoration:none;font-size:.95rem;font-weight:400;letter-spacing:.02em;color:var(--tinte-leise)}
+.streich s::after{content:"";position:absolute;left:-5px;right:-5px;top:54%;height:2.5px;border-radius:2px;background:var(--flieder-tief);transform:rotate(-1.4deg) scaleX(1);transform-origin:0 50%;transition:transform .55s cubic-bezier(.6,0,.3,1) var(--d,0s)}
+.streich p{font:300 clamp(1.2rem,2vw,1.55rem)/1.3 var(--schrift-gross);color:var(--tinte);margin-top:4px;max-width:24em;transition:opacity .6s ease calc(var(--d,0s) + .45s),transform .6s ease calc(var(--d,0s) + .45s)}
+.streich strong{font-weight:400;background:linear-gradient(transparent 60%,var(--lime-hauch) 60%)}
+.streich li:nth-child(2){--d:.35s}.streich li:nth-child(3){--d:.7s}.streich li:nth-child(4){--d:1.05s}.streich li:nth-child(5){--d:1.4s}
+.js .streich:not(.los) s::after{transform:rotate(-1.4deg) scaleX(0)}
+.js .streich:not(.los) p{opacity:0;transform:translateY(10px)}
+.haltung{margin:clamp(70px,10vw,130px) 0 clamp(60px,9vw,110px) auto;max-width:46em;transform:rotate(-1.2deg)}
+.haltung blockquote{font:300 clamp(1.9rem,4.6vw,3.6rem)/1.12 var(--schrift-gross);color:var(--tinte);text-wrap:balance}
+.haltung blockquote::before{content:"„"}.haltung blockquote::after{content:"“"}
+.haltung figcaption{font:600 clamp(1.3rem,2.2vw,1.7rem)/1.2 var(--schrift-hand);color:var(--flieder-tief);margin-top:16px}
+.welle-unter.ruhig path{animation:none;stroke-dasharray:none}
+.drin-kopf p{margin-top:14px}
+
+/* ── TELL Verlag ── */
+.verlag{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--tinte-leise)}
+.verlag img{height:34px;width:auto;display:block}
+.kopf-verlag{color:inherit;font-size:.66rem;gap:10px;white-space:nowrap}
+.kopf-verlag img{height:28px;filter:var(--logo-filter,none);transition:filter .4s}
+.fuss .verlag{color:inherit}
+.verlag.marke-dunkel{background:#1d1320;color:#f4f1ec;padding:12px 18px 12px 16px;border-radius:14px 18px 16px 20px;box-shadow:var(--schatten)}
+.buch{position:relative;justify-self:center;width:min(100%,330px)}
+.buch::before{content:"";position:absolute;inset:6% -12% -4% 8%;background:var(--flieder-hell);opacity:.5;border-radius:58% 42% 46% 54%/46% 32% 68% 54%;animation:atmen 9s ease-in-out infinite alternate}
+.buch>img{position:relative;display:block;width:100%;border-radius:2.4% 3% 3% 2.4%/1.6% 2% 2% 1.6%;box-shadow:0 2px 4px #3c326e26,0 18px 36px #3c326e33,0 50px 90px #3c326e33;transform:rotate(4deg);transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.buch:hover>img{transform:rotate(0) scale(1.03)}
+.buch .verlag{position:absolute;left:-8%;bottom:7%;transform:rotate(-4deg)}
+.buch .verlag img{height:30px}
+.buch .verlag{white-space:nowrap}
+@media (max-width:860px){.buch .verlag{font-size:.62rem;gap:9px;padding:9px 13px;left:-14%}.buch .verlag img{height:22px}}
+
+/* ── Tagesbahn am unteren Rand ── */
+.tagesbahn{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:58px;z-index:40;pointer-events:none;color:var(--auf-himmel);transition:color .4s}
+.tagesbahn::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.tagesbahn svg{position:relative}
+.tagesbahn svg{width:100%;height:100%;display:block;overflow:visible}
+#tb-spur{fill:none;stroke:currentColor;stroke-width:2;opacity:.22}
+#tb-gefahren{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round}
+.tagesbahn .wagen-form .arm,.tagesbahn .wagen-form .kiste,.tagesbahn .wagen-form .rad,.tagesbahn .wagen-form .kopf,.tagesbahn .wagen-form .cape{stroke:currentColor}
+.tagesbahn .wagen-form .dutt{fill:currentColor}
+
+/* ── 18:10 · Die Karte ── */
+.karte-kopf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,6vw,90px);align-items:center}
+.karte-kopf p{margin-top:18px}
+.karte-kopf h2{margin-top:14px}
+.gaenge{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin-top:clamp(30px,5vw,56px);align-items:start}
+.gang{background:var(--weiss);box-shadow:var(--schatten-klein);padding:clamp(24px,3vw,38px);transition:transform .45s;min-width:0}
+.gang.eins{grid-column:1/7;border-radius:30px 8px 30px 8px;transform:rotate(-1.4deg)}
+.gang.zwei{grid-column:7/13;border-radius:8px 30px 8px 30px;transform:rotate(1.1deg) translateY(34px)}
+.gang.kueche{grid-column:3/12;margin-top:clamp(20px,4vw,50px);background:var(--flieder-hauch);border-radius:30px;transform:rotate(-.6deg)}
+.gang h3{font-size:clamp(1.35rem,2.2vw,1.8rem);margin-top:8px}
+.gang ol{list-style:none;margin-top:20px;display:grid;gap:12px}
+.gang li{display:flex;align-items:baseline;gap:10px;color:var(--tinte);font-weight:400;font-size:.98rem;line-height:1.4}
+.gang li .name{min-width:0}
+.kueche li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--lime);transform:translateY(-2px)}
+.gang li .punkte{flex:1;min-width:18px;border-bottom:2px dotted var(--flieder-hell);transform:translateY(-4px)}
+.gang li .nr{font:italic 300 1.25rem/1 var(--schrift-gross);color:var(--flieder-tief)}
+.kueche p{margin-top:12px}
+.nebel{margin-top:18px;display:grid;gap:10px;filter:blur(5px);opacity:.6}
+.nebel span{display:block;height:12px;border-radius:6px;background:var(--flieder-hell)}
+.nebel span:nth-child(1){width:72%}.nebel span:nth-child(2){width:88%}.nebel span:nth-child(3){width:54%}.nebel span:nth-child(4){width:80%}
+.zaehler{margin-top:clamp(40px,6vw,70px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px}
+.staebchen{display:flex;gap:5px;align-items:flex-end;height:54px}
+.staebchen i{width:9px;border-radius:4px;background:var(--weiss);box-shadow:inset 0 0 0 1px var(--flieder-hell);height:var(--h)}
+.staebchen i.fertig{background:linear-gradient(100deg,#e2f08e,var(--lime));box-shadow:0 4px 10px #b8d62b40}
+.zaehler p{font-size:.95rem}
+
+/* ── 21:30 · Auf dem Sofa (Leseprobe) ── */
+.probe .rand{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.probe-text{position:sticky;top:110px}
+.probe-text h2{margin-top:14px}
+.probe-text p{margin-top:16px}
+.lichtkreis{position:relative;padding-top:clamp(70px,9vw,120px)}
+.lampe{position:absolute;left:50%;top:0;width:150px;margin-left:-75px;height:clamp(70px,9vw,120px);pointer-events:none}
+.lampe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lampe .l{fill:none;stroke:#f6f3ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lampe .birne{fill:var(--pommes);filter:drop-shadow(0 0 14px #f6e3ae)}
+.lichtkreis::before{content:"";position:absolute;left:50%;top:clamp(60px,8vw,110px);width:130%;height:110%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,#f6e3ae59 0%,#f2cfa826 35%,transparent 68%);pointer-events:none;animation:flackern 6s ease-in-out infinite alternate}
+@keyframes flackern{to{opacity:.78}}
+.lampe svg{transform-origin:50% 0;animation:lampe-pendeln 5s ease-in-out infinite alternate}
+@keyframes lampe-pendeln{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.js .lichtkreis .blatt{filter:brightness(.4)}
+.js .lichtkreis::before{opacity:0;animation:none}
+.js .lichtkreis .birne{fill:#6c6680;filter:none}
+.js .lichtkreis.los .blatt{animation:anknipsen 1.2s .45s both}
+.js .lichtkreis.los::before{animation:anschein 1.2s .45s both}
+.js .lichtkreis.los .birne{animation:birne-an 1.2s .45s both}
+@keyframes anknipsen{0%{filter:brightness(.4)}12%{filter:brightness(1)}22%{filter:brightness(.5)}38%{filter:brightness(1)}46%{filter:brightness(.65)}60%,100%{filter:brightness(1)}}
+@keyframes anschein{0%{opacity:0}12%{opacity:1}22%{opacity:.2}38%{opacity:1}46%{opacity:.4}60%,100%{opacity:1}}
+@keyframes birne-an{0%{fill:#6c6680}12%{fill:#f6e3ae}22%{fill:#8d88a0}38%,100%{fill:#f6e3ae;filter:drop-shadow(0 0 14px #f6e3ae)}}
+.blatt{position:relative;--tinte:#2f2b3c;--tinte-leise:#6c6680}
+.blatt::before{content:"";position:absolute;inset:0;background:#efe9da;border-radius:6px;transform:rotate(2.4deg) translate(10px,8px)}
+.blatt-innen{position:relative;background:#fffdf6;border-radius:6px;padding:clamp(26px,5vw,58px) clamp(22px,5vw,62px);box-shadow:0 30px 80px #0000004d;transform:rotate(-.8deg)}
+.blatt .kapitel{font:italic 300 1rem var(--schrift-gross);color:var(--flieder-tief)}
+.blatt h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:6px}
+.blatt p{font:400 1.08rem/1.75 var(--schrift-gross);color:var(--tinte);margin-top:20px;max-width:none;hyphens:auto}
+.blatt p.erster::first-letter{float:left;font-size:3.5em;line-height:.82;padding:.06em .1em 0 0;color:var(--flieder-tief);font-weight:300}
+.blatt details{margin-top:22px}
+.blatt summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font:500 .92rem var(--schrift-text);color:var(--tinte);padding:10px 0;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:6px}
+.blatt summary::-webkit-details-marker{display:none}
+.blatt details[open] summary{display:none}
+.blatt h4{font:500 1.2rem/1.3 var(--schrift-gross);margin-top:26px;color:var(--tinte)}
+.seitenzahl{display:block;text-align:center;margin-top:26px;font:italic 300 .95rem var(--schrift-gross);color:var(--tinte-leise)}
+
+/* ── Wer das schreibt ── */
+.ich .rand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,6vw,90px);align-items:center}
+.ich h2{margin-top:14px}
+.ich p{margin-top:18px}
+.ausweis{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding-top:22px;border-top:1px solid #ffffff2e;font-size:.88rem;color:var(--tinte)}
+.ausweis li{display:flex;align-items:center;gap:8px;font-weight:400}
+.ausweis li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.ich .leiser-link{display:inline-block;margin-top:24px}
+.foto{position:relative;justify-self:center;width:min(100%,400px)}
+.foto::before{content:"";position:absolute;inset:-6% -8% 4% 10%;border:1.5px solid var(--flieder);border-radius:50%;opacity:.8;transform:rotate(-14deg)}
+.foto::after{content:"";position:absolute;inset:6% 12% -5% -9%;border:1.5px solid var(--flieder-hell);border-radius:50%;opacity:.6;transform:rotate(18deg)}
+.foto img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:58% 42% 46% 54%/46% 32% 68% 54%;box-shadow:0 30px 80px #00000059}
+.foto .punkt{position:absolute;z-index:2;left:2%;bottom:12%;width:18px;height:18px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 7px var(--lime-hauch)}
+
+/* ── 22:10 · Nachtisch ── */
+.nachtisch{padding-block:clamp(40px,7vw,90px) clamp(60px,8vw,110px)}
+.flug{position:relative;height:clamp(200px,30vw,340px)}
+.flug img{position:absolute;right:clamp(4%,12vw,18%);bottom:-30px;width:clamp(170px,26vw,300px);transform:rotate(-24deg);z-index:2}
+.flug.los img{animation:einflug 2.4s cubic-bezier(.2,.7,.2,1) both,fliegen 6s 2.4s ease-in-out infinite alternate}
+@keyframes einflug{from{transform:translate(-96vw,140px) rotate(-40deg) scale(.6)}to{transform:rotate(-24deg)}}
+@keyframes fliegen{to{transform:rotate(-19deg) translate(-16px,-22px)}}
+.flug h2{position:absolute;left:0;bottom:30px;max-width:9em;font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02}
+.tafel{position:relative;--tinte:#2f2b3c;--tinte-leise:#2f2b3c;background:var(--flieder);border-radius:clamp(28px,5vw,60px) clamp(28px,5vw,60px) clamp(28px,5vw,60px) 12px;padding:clamp(30px,6vw,76px);box-shadow:0 30px 90px #00000059}
+.tafel .bogen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.tafel .bogen::before,.tafel .bogen::after{content:"";position:absolute;border:1.5px solid #ffffff73;border-radius:50%}
+.tafel .bogen::before{width:520px;height:520px;right:-180px;top:-260px}
+.tafel .bogen::after{width:380px;height:380px;right:-60px;bottom:-250px}
+.tafel .schild{color:var(--tinte);opacity:.72}
+.tafel blockquote{font:300 clamp(1.5rem,3.2vw,2.5rem)/1.22 var(--schrift-gross);color:var(--tinte);margin-top:16px;position:relative;max-width:22em;text-wrap:balance}
+.tafel .gruss{font:600 clamp(1.5rem,2.6vw,2rem)/1.1 var(--schrift-hand);margin-top:22px}
+.tafel .weiter-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.tafel .leiser-link{text-decoration-color:#ffffffb3}
+.tafel p{margin-top:16px;position:relative;max-width:32em}
+.tafel form{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;max-width:520px}
+.tafel label{flex:1 1 100%;font-size:.85rem;font-weight:500}
+.tafel input{flex:1 1 220px;min-width:0;border:0;border-radius:100px;padding:15px 22px;font:400 1rem var(--schrift-text);color:#2f2b3c;background:#fff}
+.tafel input::placeholder{color:#6c6680b3}
+.tafel .klein{font-size:.82rem;margin-top:16px;opacity:.85}
+.tafel .danke{margin-top:26px;background:#fff;border-radius:18px;padding:18px 22px;max-width:520px;position:relative}
+.tafel .danke p{margin:0;font-size:.98rem}
+
+.fuss{padding-block:34px 84px;font-size:.88rem;color:#d3ccef}
+.fuss .rand{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+.fuss nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.fuss a{padding:6px 0}
+
+/* Hereinkommen beim Scrollen */
+.js .auf{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .auf.von-rechts{transform:translateX(40px)}
+.js .auf.da{opacity:1;transform:none}
+.js .gang.auf.da.eins{transform:rotate(-1.4deg)}
+.js .gang.auf.da.zwei{transform:rotate(1.1deg) translateY(34px)}
+.js .gang.auf.da.kueche{transform:rotate(-.6deg)}
+.js .gang.auf.da:hover{transform:rotate(0)}
+
+/* ── Handy ── */
+@media (max-width:860px){
+  .mond{top:118px;left:auto;right:22px;width:38px;--sichel:inset -10px 4px 0 0 #fbf8ff}
+  .mond::before{width:620%;translate:-42% -48%;background:radial-gradient(circle closest-side,#efeaff38 0%,#c9c0f21f 34%,#a99bee0f 62%,transparent 96%)}
+  .anfang .rand,.tisch-flaeche,.auto .rand,.kuehl .rand,.karte-kopf,.probe .rand,.ich .rand{grid-template-columns:minmax(0,1fr)}
+  .handy-kipp{width:min(74%,260px);margin-top:20px}
+  .wechsel{min-height:78vh}
+  .tisch{border-radius:34% 40% 36% 38%/18% 20% 16% 18%;padding:34px 8px}
+  .ding svg{width:clamp(104px,33vw,140px)}
+  .scheibe{order:2}
+  .zettelwand{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zettelwand .notiz:nth-child(n) .inhalt{left:0;right:auto}
+  .zettelwand .notiz:nth-child(2n) .inhalt{left:auto;right:0}
+  .lehnt{width:120px;justify-self:end;margin:18px 22px 0 0;z-index:3}
+  .anders{grid-template-columns:minmax(0,1fr)}
+  .stapel{width:min(52%,200px);margin-block:40px 20px}
+  .haltung{transform:none}
+  .gang.eins,.gang.zwei,.gang.kueche{grid-column:1/-1}
+  .gang.zwei,.js .gang.auf.da.zwei{transform:rotate(.8deg)}
+  .gang.eins,.js .gang.auf.da.eins{transform:rotate(-.8deg)}
+  .gang.kueche{margin-top:0}
+  .probe-text{position:static}
+  .foto{order:-1;width:min(74%,300px)}
+  .flug{height:340px}
+  .flug img{right:0;bottom:auto;top:-14px;width:165px}
+  .flug h2{bottom:16px}
+  .knopf{padding-inline:22px}
+  .staebchen{gap:4px}.staebchen i{width:8px}
+}
+@media (max-width:480px){.marke{display:none}}
+@media (max-width:380px){.knopf{font-size:.88rem;padding-inline:18px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .auf{opacity:1;transform:none}
+  .tapser svg{opacity:.5}
+  .haeuser .fenster.an{fill:var(--pommes)}
+  .js .lichtkreis .blatt{filter:none}
+  .js .lichtkreis::before{opacity:1}
+  .js .lichtkreis .birne{fill:var(--pommes)}
+  .strecke .marke-text{opacity:1}
+}
+</style>
+
+<!-- Werkzeugkasten für die Zeichnungen: Filter und Schraffur -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="weissweg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.184  0 0 0 0 0.169  0 0 0 0 0.235  -0.34 -0.33 -0.33 1 0"/></filter>
+  <filter id="hellweg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.965  0 0 0 0 0.953  0 0 0 0 1  -0.34 -0.33 -0.33 1 0"/></filter>
+  <filter id="wackel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <pattern id="strick" width="9" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(9)"><path d="M2 2v5M6.5 7.5v4.5" stroke="#8d88a0" stroke-width="1.4" stroke-linecap="round"/></pattern>
+</svg>
+
+<div class="himmel" id="himmel" aria-hidden="true">
+  <i class="farbe"></i><i class="farbe"></i><i class="farbe"></i><i class="farbe"></i>
+  <div class="sterne" id="sterne"><b class="schnuppe"></b><b class="schnuppe zwei"></b></div>
+  <div class="mond"></div>
+  <div class="sonne" id="sonne"></div>
+</div>
+
+<div class="kruemel-schicht" id="kruemel" aria-hidden="true"></div>
+<div class="zeiger" id="zeiger" aria-hidden="true"></div>
+<button class="atemraum" id="atemraum" type="button" aria-label="Atemübung, tippen zum Schließen" aria-hidden="true" tabindex="-1"><span class="kugel"><span class="kern"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="wort" id="atem-wort" aria-live="assertive">ein</span></span><span class="stand"><span id="atem-stand">Atemzug 1 von 3</span><small>Tippen, dann geht es wieder weg.</small></span></button>
+<div class="tagesbahn" aria-hidden="true"><svg id="tb-svg"><path id="tb-spur"/><path id="tb-gefahren"/><g id="tb-wagen" class="wagen-form"><path class="cape" d="M-5 -31q-20 0-34-9q9 13 2 20z"/><path class="arm" d="M-5 -29L-15 -46M5 -29L15 -46"/><circle class="kopf" cx="0" cy="-40" r="8"/><circle class="dutt" cx="-3" cy="-48" r="5"/><path class="kiste" d="M-22 -9h44l-5 -17h-34z"/><circle class="rad" cx="-12" cy="-5" r="5"/><circle class="rad" cx="12" cy="-5" r="5"/></g></svg></div>
+
+<div class="seite">
+
+<header class="kopf">
+  <div class="rand">
+    <a class="marke" href="https://www.stefaniedellmann.de/">Steffi Dellmann</a>
+    <div class="uhr" role="img" aria-label="Uhrzeit in dieser Geschichte">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><line id="zeiger-h" x1="14" y1="14" x2="14" y2="8"/><line id="zeiger-m" x1="14" y1="14" x2="14" y2="5"/></svg>
+      <span id="uhrzeit">05:47</span>
+    </div>
+    <span class="verlag kopf-verlag"><span>Erscheint im</span><img src="bilder/tell-logo.png" width="800" height="408" alt="TELL Verlag"></span>
+  </div>
+</header>
+
+<main>
+
+<!-- 05:47 -->
+<section class="anfang nacht" data-zeit="5.78">
+  <div class="rand">
+    <div>
+      <span class="schild"><b>05:47</b> · Du bist schon wach</span>
+      <h1>
+        <span class="zeile"><span>Pommes zum</span></span>
+        <span class="zeile versetzt"><span>Frühstück,</span></span>
+        <span class="zeile"><span><span class="welle-unter">Freiheit<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 50 2, 90 24, 140 12 S 230 2, 296 13"/></svg></span> zum</span></span>
+        <span class="zeile versetzt"><span><em>Nachtisch.</em></span></span>
+      </h1>
+      <p class="vorspann">Ein Ratgeber für frisch getrennte Alleinerziehende, geschrieben von einer, die das alles selbst kennt. Vielleicht liest Du das hier mitten in der Nacht, weil Du sowieso nicht schlafen kannst. Dann komm einfach mit, einmal durch einen ganz normalen Tag.</p>
+      <div class="scrollzeichen" aria-hidden="true"><span class="maus"><i></i></span><span>scrollen</span></div>
+    </div>
+    <div class="handy-kipp" id="kipp"><div class="handy" role="img" aria-label="Ein Handy um 05:47 Uhr mit fünf Nachrichten, darunter sechs ungelesene vom Ex. Die letzte sagt: Du bist nicht allein.">
+      <div class="bild" aria-hidden="true">
+        <img class="tapete zeichnung hell" src="bilder/supersteffi-cape.png" width="470" height="670" alt="">
+        <span class="h-zeit">05:47</span>
+        <span class="h-tag">Dienstag</span>
+        <div class="meldung"><b>Wecker</b>klingelt in 13 Minuten</div>
+        <div class="meldung"><b>Kita-Gruppe</b>Wer backt was fürs Schulfest?</div>
+        <div class="meldung"><b>Post vom Amt</b>Ihr Bescheid liegt vor</div>
+        <div class="meldung"><b>Ex</b>6 ungelesene Nachrichten</div>
+        <div class="meldung licht">Du bist nicht allein, auch wenn es sich gerade genauso anfühlt.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- Übergang: es wird Morgen -->
+<div class="wechsel" data-zeit="5.9">
+  <div class="tapser" id="tapser" aria-hidden="true"></div>
+  <div>
+    <div class="gross live">06:10</div>
+    <p>Im Flur tapsen schon kleine Füße.</p>
+  </div>
+</div>
+
+<!-- 06:40 Küchentisch -->
+<section class="szene" id="tisch" data-zeit="6.45">
+  <div class="rand">
+    <div class="szene-kopf">
+      <span class="schild auf"><b>06:40</b> · Am Küchentisch</span>
+      <h2 class="auf">Auf dem Tisch liegt mal wieder alles gleichzeitig.</h2>
+      <p class="auf"><span class="nur-maus">Geh mit der Maus drüber.</span><span class="nur-finger">Tipp ruhig was an.</span> Zu jedem Ding gibt es ein Stück von mir.</p>
+    </div>
+    <div class="tisch-flaeche">
+      <div class="auf"><div class="tisch" id="tisch-platte">
+        <button class="ding" type="button" data-ding="pommes" style="--r:-6deg">
+          <svg class="kritzel" viewBox="0 0 140 140" aria-hidden="true">
+            <circle class="f" cx="70" cy="70" r="60"/><circle class="d" cx="70" cy="70" r="45"/>
+            <g stroke="#2f2b3c" stroke-width="2">
+              <rect x="64" y="40" width="10" height="52" rx="3" fill="#f6e3ae" transform="rotate(-52 70 70)"/>
+              <rect x="62" y="44" width="10" height="50" rx="3" fill="#f2cfa8" transform="rotate(-18 70 70)"/>
+              <rect x="70" y="42" width="10" height="54" rx="3" fill="#f6e3ae" transform="rotate(24 70 70)"/>
+              <rect x="60" y="50" width="10" height="46" rx="3" fill="#f6e3ae" transform="rotate(68 70 70)"/>
+              <rect x="66" y="38" width="10" height="56" rx="3" fill="#b8d62b" transform="rotate(4 70 70)"/>
+              <rect x="72" y="52" width="10" height="40" rx="3" fill="#f2cfa8" transform="rotate(98 70 70)"/>
+            </g>
+          </svg>
+          <span>die Pommes</span>
+        </button>
+        <button class="ding" type="button" data-ding="kaffee" style="--r:5deg">
+          <svg class="kritzel" viewBox="0 0 140 140" aria-hidden="true">
+            <g class="dampf"><path d="M56 30q-7-9 0-18"/><path d="M70 28q-7-9 0-18"/><path d="M84 30q-7-9 0-18"/></g>
+            <circle class="f" cx="68" cy="82" r="54"/>
+            <path class="l" d="M102 66q26 16 0 32" stroke-width="7"/>
+            <circle class="f" cx="68" cy="82" r="35"/>
+            <circle cx="68" cy="82" r="28" fill="#cdb9a6"/><circle cx="68" cy="82" r="28" fill="url(#strick)"/>
+            <circle class="l" cx="68" cy="82" r="28"/>
+          </svg>
+          <span>der kalte Kaffee</span>
+        </button>
+        <button class="ding" type="button" data-ding="brief" style="--r:-9deg">
+          <svg class="kritzel" viewBox="0 0 150 120" aria-hidden="true">
+            <rect class="f" x="12" y="18" width="126" height="86" rx="4"/>
+            <path class="l" d="M12 20 L75 64 L138 20"/>
+            <rect x="24" y="66" width="52" height="24" rx="3" fill="#efecfb" stroke="#2f2b3c" stroke-width="1.6"/>
+            <path class="d" d="M31 74h36M31 81h24"/>
+            <rect x="108" y="70" width="20" height="22" fill="url(#strick)" stroke="#2f2b3c" stroke-width="1.4" stroke-dasharray="3 2.4"/>
+          </svg>
+          <span>der Brief vom Amt</span>
+        </button>
+        <button class="ding" type="button" data-ding="bild" style="--r:7deg">
+          <svg class="kritzel" viewBox="0 0 140 150" aria-hidden="true">
+            <rect class="f" x="14" y="12" width="112" height="126" rx="2"/>
+            <circle cx="98" cy="40" r="11" fill="#f6e3ae" stroke="#e0a860" stroke-width="2.4"/>
+            <path d="M98 20v-5M115 27l4-4M119 40h6M81 27l-4-4M113 53l4 4" stroke="#e0a860" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <g fill="none" stroke="#7a6bc9" stroke-width="3" stroke-linecap="round"><circle cx="48" cy="62" r="10"/><path d="M48 72v30M48 102l-10 18M48 102l10 18M48 82l-14 8M48 82l22 12"/></g>
+            <g fill="none" stroke="#d48fb0" stroke-width="3" stroke-linecap="round"><circle cx="84" cy="86" r="7"/><path d="M84 93v16M84 109l-6 11M84 109l6 11M84 98l-14-4M84 98l9 6"/></g>
+            <path d="M22 126q10-8 18 0t18 0 18 0 18 0 18 0" fill="none" stroke="#b8d62b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>das Bild von gestern</span>
+        </button>
+        <button class="ding" type="button" data-ding="muffins" style="--r:-4deg">
+          <svg class="kritzel" viewBox="0 0 150 120" aria-hidden="true">
+            <rect class="f" x="10" y="12" width="130" height="96" rx="14"/>
+            <g stroke="#2f2b3c" stroke-width="2.2">
+              <circle cx="46" cy="40" r="20" fill="#f2cfa8"/><circle cx="102" cy="40" r="20" fill="#f2cfa8"/><circle cx="46" cy="82" r="20" fill="#f2cfa8"/><circle cx="102" cy="82" r="20" fill="#f2cfa8"/>
+            </g>
+            <g fill="none" stroke="#2f2b3c" stroke-width="1.2" stroke-dasharray="3 3"><circle cx="46" cy="40" r="13"/><circle cx="102" cy="40" r="13"/><circle cx="46" cy="82" r="13"/><circle cx="102" cy="82" r="13"/></g>
+            <g fill="#2f2b3c"><circle cx="42" cy="37" r="1.8"/><circle cx="51" cy="44" r="1.8"/><circle cx="99" cy="36" r="1.8"/><circle cx="106" cy="45" r="1.8"/><circle cx="43" cy="85" r="1.8"/><circle cx="50" cy="78" r="1.8"/><circle cx="104" cy="86" r="1.8"/><circle cx="98" cy="79" r="1.8"/></g>
+            <rect x="58" y="52" width="38" height="17" rx="3" fill="#b8d62b" stroke="#2f2b3c" stroke-width="1.6" transform="rotate(-10 77 60)"/>
+          </svg>
+          <span>die gekauften Muffins</span>
+        </button>
+      </div></div>
+      <div class="blase" id="blase" aria-live="polite" hidden>
+        <span class="woher" id="t-woher"></span>
+        <h3 id="t-titel"></h3>
+        <p id="t-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07:55 Im Auto -->
+<section class="szene auto" data-zeit="7.92">
+  <div class="rand">
+    <div>
+      <span class="schild auf"><b>07:55</b> · Im Auto vor der Kita</span>
+      <h2 class="auf" style="margin-top:14px">Noch fünf Minuten, bevor Du wieder funktionieren musst.</h2>
+      <p class="auf" style="margin-top:16px">Im Buch steht dafür was ganz Kleines. <strong>Drei bewusste Atemzüge</strong> gehen immer, die lassen sich sogar machen, während Du dem Kind die Schuhe anziehst.</p>
+      <button class="knopf pulst auf" id="atem-knopf" type="button">Atme einmal mit</button>
+    </div>
+    <div class="scheibe auf von-rechts">
+      <svg class="kritzel" viewBox="0 0 600 400" aria-hidden="true">
+        <defs><linearGradient id="draussen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8e7f1"/><stop offset=".7" stop-color="#f3cedc"/><stop offset="1" stop-color="#f6e3ae"/></linearGradient></defs>
+        <path d="M62 58 Q300 18 538 58 L580 300 Q300 332 20 300Z" fill="url(#draussen)" stroke="#2f2b3c" stroke-width="3" stroke-linejoin="round"/>
+        <!-- die Kita draußen -->
+        <g class="l" stroke-width="2">
+          <path d="M408 262v-58l44-30 44 30v58"/><path d="M440 262v-30h24v30"/><rect x="416" y="212" width="16" height="14"/><rect x="472" y="212" width="16" height="14"/>
+          <path d="M120 262v-44"/><circle cx="120" cy="196" r="24" fill="#cbdddd"/>
+          <path d="M60 264h480"/>
+        </g>
+        <clipPath id="scheibenform"><path d="M62 58 Q300 18 538 58 L580 300 Q300 332 20 300Z"/></clipPath>
+        <g clip-path="url(#scheibenform)">
+          <g class="regen"><path d="M110 40l-4 14"/><path d="M190 10l-4 14" style="animation-delay:-.4s"/><path d="M262 60l-4 14" style="animation-delay:-1.1s"/><path d="M350 20l-4 14" style="animation-delay:-.7s"/><path d="M430 50l-4 14" style="animation-delay:-1.4s"/><path d="M500 0l-4 14" style="animation-delay:-.2s"/><path d="M150 90l-4 14" style="animation-delay:-.9s"/><path d="M390 80l-4 14" style="animation-delay:-1.6s"/></g>
+          <g class="wischer"><path class="l" d="M300 318V96" stroke-width="5"/><path class="l" d="M292 120V96h16v24" stroke-width="2"/></g>
+        </g>
+        <!-- Rückspiegel mit Pommes-Anhänger -->
+        <rect x="252" y="36" width="96" height="30" rx="12" fill="#efecfb" stroke="#2f2b3c" stroke-width="2.6"/>
+        <g class="pendel"><path class="l" d="M300 66v52" stroke-width="1.6"/><rect x="293" y="118" width="14" height="44" rx="4" fill="#b8d62b" stroke="#2f2b3c" stroke-width="2.2"/></g>
+        <!-- Armaturenbrett und Lenkrad -->
+        <path d="M0 336 Q300 288 600 336 L600 400 L0 400Z" fill="#ebe7f7" stroke="#2f2b3c" stroke-width="3"/>
+        <path class="l" d="M70 400 A104 104 0 0 1 278 400" stroke-width="12"/>
+        <path class="d" d="M380 352h90M380 364h60"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 12:30 Kühlschranktür -->
+<section class="szene kuehl" data-zeit="12.5">
+  <div class="rand">
+    <div class="szene-kopf">
+      <span class="schild auf"><b>12:30</b> · Vor der Kühlschranktür</span>
+      <h2 class="auf">Was bei Dir am Kühlschrank hängen könnte.</h2>
+      <p class="auf">Die Zettel sind Werkzeuge aus den ersten sieben Kapiteln. Den Notfallplan sollst Du laut Buch dahin hängen, wo Du ihn im Ernstfall sofort findest, zum Beispiel an die Kühlschranktür. <span class="nur-maus">Geh mit der Maus über einen Zettel,</span><span class="nur-finger">Tipp einen Zettel an,</span> dann klappt er auf. Die Buchstaben kannst Du übrigens verschieben.</p>
+    </div>
+    <div class="kuehlschrank auf">
+      <div class="fach oben">
+        <div class="buchstaben" id="buchstaben" aria-label="Magnetbuchstaben zum Verschieben"></div>
+        <div class="kram">
+          <div class="polaroid"><img class="zeichnung" src="bilder/supersteffi-cape.png" width="470" height="670" alt="Kinderzeichnung: Mama mit Umhang"><span>Mama</span></div>
+          <div class="einkauf" aria-label="Einkaufszettel">Milch<br>Brot<br><s>Salat</s><br>Nudeln<br>Pommes!!</div>
+          <div class="kitazettel"><b>Schulfest am Freitag</b>Bitte denkt an den Kuchen.</div>
+        </div>
+      </div>
+      <div class="fach tuer">
+        <div class="zettelwand" id="zettelwand"></div>
+      </div>
+    </div>
+    <div class="lehnt auf von-rechts">
+      <img class="zeichnung" src="bilder/supersteffi.png" width="310" height="680" alt="Zeichnung von Steffi: eine Frau mit langem Hals und Strickpulli lehnt neben dem Kühlschrank">
+    </div>
+  </div>
+</section>
+
+<!-- 16:20 Achterbahn -->
+<section class="bahn" id="bahn" data-zeit="16.33">
+  <div class="rand">
+    <div class="szene-kopf">
+      <span class="schild auf"><b>16:20</b> · Irgendwo zwischen Spielplatz und Supermarkt</span>
+      <h2 class="auf">Heilung verläuft in Wellen.</h2>
+      <p class="auf">An einem Tag fühlst Du Dich stark und denkst, jetzt hast Du es geschafft. Am nächsten liegst Du wieder am Boden, wegen einem Lied im Radio oder einem Blick Deines Kindes. <strong>Das ist kein Rückschritt</strong>, so läuft Heilung nun mal, und wichtig ist nur, dass die guten Tage mit der Zeit mehr werden.</p>
+    </div>
+  </div>
+  <div class="strecke" id="strecke" aria-hidden="true">
+    <svg id="bahn-svg"><path class="stuetzen" id="stuetzen"/><path class="spur" id="spur"/><path class="gefahren" id="gefahren"/>
+      <g id="wagen" class="wagen-form"><path class="cape" d="M-5 -31q-20 0-34-9q9 13 2 20z"/><path class="arm" d="M-5 -29L-15 -46M5 -29L15 -46"/><circle class="kopf" cx="0" cy="-40" r="8"/><circle class="dutt" cx="-3" cy="-48" r="5"/><path class="kiste" d="M-22 -9h44l-5 -17h-34z"/><circle class="rad" cx="-12" cy="-5" r="5"/><circle class="rad" cx="12" cy="-5" r="5"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 18:10 Die Karte -->
+<section class="szene" id="inhalt" data-zeit="18.17">
+  <div class="rand">
+    <div class="frage-block">
+      <span class="schild auf"><b>18:10</b> · Abendbrot · Warum es dieses Buch gibt</span>
+      <p class="auf">Bei den Beratungsstellen habe ich damals erfahren, welche Anträge ich stellen kann. Die eine Frage, die mich nachts wachgehalten hat, hat mir da aber keiner beantwortet.</p>
+      <h2 class="frage auf">„Wie soll ich mich jemals wieder wie ich selbst fühlen?“</h2>
+      <p class="auf">Falls Dich das gerade auch wachhält, dann ist das Buch für Dich. Ich hab mir den Weg damals halt selbst zusammengesucht und ihn aufgeschrieben, damit Du ihn nicht ganz allein finden musst.</p>
+    </div>
+
+    <div class="anders">
+      <div class="stapel" id="stapel">
+        <div class="grau g1" aria-hidden="true"><span>Anträge</span></div>
+        <div class="grau g2" aria-hidden="true"><span>Ansprüche</span></div>
+        <div class="grau g3" aria-hidden="true"><span>Paragrafen</span></div>
+        <div class="buch">
+          <img src="bilder/cover.jpg" width="600" height="900" alt="Buchcover: Pommes zum Frühstück, Freiheit zum Nachtisch von Steffi Dellmann. Eine Frau mit Sonnenbrille sitzt vor einer Schale Pommes, im Hintergrund Hamburg.">
+          <p class="verlag marke-dunkel"><span>Erscheint im</span><img src="bilder/tell-logo.png" width="800" height="408" alt="TELL Verlag"></p>
+        </div>
+      </div>
+      <div>
+        <h2 class="auf">Ein Ratgeber wie die anderen ist es nicht geworden.</h2>
+        <ul class="streich" id="streich">
+          <li><s>Von außen draufgeschaut</s><p>Ich war <strong>selbst mittendrin</strong> und bin es in vielem immer noch.</p></li>
+          <li><s>Anträge, Ansprüche, Paragrafen</s><p>Dafür gibt es ja gute Beratungsstellen. Hier geht es erst mal darum, dass das, was Du fühlst, <strong>normal</strong> ist.</p></li>
+          <li><s>Von vorne bis hinten durcharbeiten</s><p>Du nimmst Dir das Kapitel, das Du <strong>gerade brauchst</strong>.</p></li>
+          <li><s>Eine halbe Stunde Ruhe für jede Übung</s><p>Viele Übungen haben auch eine ganz kleine Fassung, und die geht sogar, während Du dem Kind <strong>die Schuhe anziehst</strong>.</p></li>
+          <li><s>In ein paar Wochen drüber weg</s><p>Es gibt <strong>keine Frist</strong>, bis wann Du fertig sein musst.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="haltung auf">
+      <blockquote>Ich hab keine Lust, mein Leben lang traurig zu sein. Ich möchte <span class="welle-unter ruhig">das Beste<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 50 2, 90 24, 140 12 S 230 2, 296 13"/></svg></span> aus meinem Leben machen.</blockquote>
+      <figcaption>Das habe ich irgendwann beschlossen, und es ist mir ganz gut gelungen. Wie, steht im Buch.</figcaption>
+    </figure>
+
+    <div class="drin-kopf">
+      <span class="schild auf">Was drinsteht</span>
+      <p class="auf">Das Buch begleitet Dich durch die Etappen, die nach einer Trennung kommen. Erst die emotionalen Wellen, dann die Frage, wer Du jetzt eigentlich bist, Deine Kinder, der Ex-Partner, der neue Alltag und irgendwann auch wieder der Blick nach vorne.</p>
+    </div>
+    <div class="gaenge">
+      <article class="gang eins auf">
+        <span class="schild">Teil 1</span>
+        <h3>Der Boden unter den Füßen</h3>
+        <ol>
+          <li><span class="name">Wenn alles zusammenbricht</span><span class="punkte"></span><span class="nr">1</span></li>
+          <li><span class="name">Warum Selbstreflexion jetzt so wichtig ist</span><span class="punkte"></span><span class="nr">2</span></li>
+          <li><span class="name">Emotionale erste Hilfe für akute Momente</span><span class="punkte"></span><span class="nr">3</span></li>
+        </ol>
+      </article>
+      <article class="gang zwei auf">
+        <span class="schild">Teil 2</span>
+        <h3>Dich selbst wiederfinden</h3>
+        <ol>
+          <li><span class="name">Deinen Selbstwert neu aufbauen</span><span class="punkte"></span><span class="nr">4</span></li>
+          <li><span class="name">Grenzen setzen, für Dich und für andere</span><span class="punkte"></span><span class="nr">5</span></li>
+          <li><span class="name">Deine Stärken wiederentdecken</span><span class="punkte"></span><span class="nr">6</span></li>
+          <li><span class="name">Emotionale Resilienz aufbauen</span><span class="punkte"></span><span class="nr">7</span></li>
+        </ol>
+      </article>
+      <article class="gang kueche auf">
+        <span class="schild">Danach</span>
+        <h3>Und so geht es weiter</h3>
+        <ol>
+          <li><span class="name">Deine Kinder und wie sie diese Zeit erleben</span></li>
+          <li><span class="name">Der Umgang mit Deinem Ex-Partner</span></li>
+          <li><span class="name">Der neue Alltag</span></li>
+          <li><span class="name">Und irgendwann wieder der Blick nach vorne</span></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Übergang: es wird Nacht -->
+<div class="wechsel" data-zeit="19.8" style="min-height:105vh">
+  <div>
+    <div class="gross live">20:45</div>
+    <p>Das Kind schläft. Hinter ziemlich vielen Fenstern sitzt jetzt eine wie Du.</p>
+  </div>
+  <div class="haeuser" id="haeuser" aria-hidden="true"></div>
+</div>
+
+<!-- 21:30 Leseprobe -->
+<section class="szene probe nacht" id="leseprobe" data-zeit="21.3">
+  <div class="rand">
+    <div class="probe-text">
+      <span class="schild auf"><b>21:30</b> · Auf dem Sofa</span>
+      <h2 class="auf">So fängt es an</h2>
+      <p class="auf">Das hier ist die erste Seite von Kapitel 1. Mach es Dir bequem und lies rein.</p>
+    </div>
+    <div class="lichtkreis" id="lichtkreis">
+      <div class="lampe" aria-hidden="true">
+        <svg viewBox="0 0 150 110" preserveAspectRatio="xMidYMax meet"><path class="l" d="M75 0v52"/><path class="l" d="M52 84 L62 52 H88 L98 84Z" fill="#2a2545"/><circle class="birne" cx="75" cy="90" r="9"/></svg>
+      </div>
+      <div class="blatt">
+        <div class="blatt-innen">
+          <span class="kapitel">Kapitel 1</span>
+          <h3>Wenn alles zusammenbricht</h3>
+          <p class="erster" lang="de">Vielleicht liest Du dieses Buch mitten in der Nacht, weil Du sowieso nicht schlafen kannst. Vielleicht sitzt Du im Auto vor dem Kindergarten und hast noch fünf Minuten, bevor Du wieder funktionieren musst. Vielleicht hast Du es Dir in der Buchhandlung aus dem Regal gezogen, weil der Titel Dich angesprungen hat, ohne dass Du genau wusstest, warum. Wo auch immer Du gerade bist, eines vorweg: Du bist nicht allein, auch wenn es sich gerade genauso anfühlt.</p>
+          <details>
+            <summary>Weiterlesen <span aria-hidden="true">↓</span></summary>
+            <p lang="de">Falls Dir also gerade niemand sagt, was Du eigentlich hören müsstest, sage ich es Dir jetzt: Was auch immer Du gerade fühlst, es ist richtig. Es gibt in dieser Phase kein Falsch.</p>
+            <h4>Einsamkeit gehört dazu, auch wenn Du gut vernetzt bist</h4>
+            <p lang="de">Ich habe eine wunderbare Familie und wirklich gute Freundinnen. Trotzdem fühle ich mich manchmal einsam, bis heute. Nicht weil niemand da ist, sondern weil sich bestimmte Momente einfach nicht teilen lassen. Wenn mein Kind zum ersten Mal etwas Neues konnte und niemand außer mir es live gesehen hat. Wenn sie krank ist und ich nachts allein mit ihr wach bin. Diese Einsamkeit ist etwas anderes als das Gefühl, keine Menschen um sich zu haben, und genau deshalb wird sie oft übersehen. Sie darf trotzdem da sein. Sie muss nicht verschwinden, damit es Dir gut gehen kann.</p>
+          </details>
+          <span class="seitenzahl">1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wer das schreibt -->
+<section class="szene ich nacht" data-zeit="21.8">
+  <div class="rand">
+    <div>
+      <span class="schild auf">Wer das schreibt</span>
+      <h2 class="auf">Ich schreibe es für die Frau, die ich damals selbst gebraucht hätte.</h2>
+      <p class="auf">Ich bin Steffi und komme aus Hamburg. Im siebten Monat meiner Schwangerschaft ist mein Partner gegangen. Den Weg durch diese Zeit habe ich mir selbst zusammengesucht, mit Coaches, mit Weiterbildungen und mit sehr viel Ausprobieren. Heute bin ich Sozialarbeiterin und Coach. Aus dem Weg ist irgendwann ein Onlinekurs geworden und aus dem Kurs jetzt dieses Buch.</p>
+      <p class="auf">Es ist <strong>kein juristischer Ratgeber</strong> und auch kein Ersatz für Therapie, falls Du die gerade brauchst, so wie ich sie zeitweise gebraucht habe.</p>
+      <ul class="ausweis auf">
+        <li>Sozialarbeiterin B.A.</li>
+        <li>Systemische Beraterin</li>
+        <li>EMDR zertifiziert</li>
+        <li>selbst alleinerziehend</li>
+      </ul>
+      <a class="leiser-link auf" href="https://www.stefaniedellmann.de/ueber-mich">Meine ganze Geschichte</a>
+    </div>
+    <div class="foto auf von-rechts">
+      <img src="bilder/steffi.webp" width="900" height="1125" alt="Steffi Dellmann mit lockigem Haar und hellem Pullover">
+      <span class="punkt" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 22:10 Nachtisch -->
+<section class="nachtisch nacht" id="schluss" data-zeit="22.17">
+  <div class="rand">
+    <div class="flug" id="flug">
+      <h2 class="auf">Und zum Nachtisch gibt es <em>Freiheit.</em></h2>
+      <img class="zeichnung hell" src="bilder/supersteffi-cape.png" width="470" height="670" alt="Zeichnung von Steffi: eine Frau mit Umhang fliegt durch den Nachthimmel">
+    </div>
+    <div class="tafel auf">
+      <div class="bogen" aria-hidden="true"></div>
+      <span class="schild"><b>22:10</b> · Licht aus</span>
+      <blockquote>Ich wünsche mir, dass Du dieses Buch irgendwann zuklappst und denkst: Ich bin nicht allein durchgekommen, weil ich nicht allein war.</blockquote>
+      <p class="gruss">Von Herzen, Deine Steffi</p>
+      <p class="weiter-links"><a class="leiser-link" href="https://www.stefaniedellmann.de/ueber-mich">Meine ganze Geschichte</a><a class="leiser-link" href="https://www.instagram.com/steffi.dellmann/">Auf Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="rand">
+    <span class="verlag"><span>Ein Buch aus dem</span><img src="bilder/tell-logo.png" width="800" height="408" alt="TELL Verlag"></span>
+    <span>Steffi Dellmann, Hamburg</span>
+    <nav aria-label="Rechtliches und Kontakt">
+      <a href="https://www.instagram.com/steffi.dellmann/">Instagram</a>
+      <a href="/impressum" target="_top">Impressum</a>
+      <a href="/datenschutz" target="_top">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wurzel = document.documentElement;
+  wurzel.classList.add('js');
+  function zufall(n){ var x = Math.sin(n*127.1)*43758.5453; return x - Math.floor(x); } /* immer dieselben "Zufallszahlen" */
+
+  /* ── Himmel, Sonne und Uhr laufen mit dem Scrollen durch den Tag ── */
+  var farben = [[0,'#211d33'],[5.98,'#211d33'],[6.08,'#5b4d92'],[6.2,'#e8bcd2'],[6.3,'#f6dcc0'],[6.42,'#f8f7fb'],
+                [19.8,'#f8f7fb'],[20.0,'#f6dcc0'],[20.2,'#eab9d0'],[20.4,'#8f7fd0'],[20.65,'#3a3358'],[20.9,'#211d33'],[24,'#211d33']];
+  function rgb(h){ return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]; }
+  function farbeUm(h){
+    for (var i=1;i<farben.length;i++){ if (h <= farben[i][0]){
+      var a = farben[i-1], b = farben[i], t = (h-a[0])/((b[0]-a[0])||1), A = rgb(a[1]), B = rgb(b[1]);
+      return [A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t];
+    }}
+    return rgb(farben[farben.length-1][1]);
+  }
+  var himmel = document.getElementById('himmel'), sonne = document.getElementById('sonne');
+  var uhrzeit = document.getElementById('uhrzeit'), zeigerH = document.getElementById('zeiger-h'), zeigerM = document.getElementById('zeiger-m');
+  var anker = [], wartetHimmel = false, istNacht = true;
+  var grosseUhren = [].slice.call(document.querySelectorAll('.gross.live')), tischPlatte = document.getElementById('tisch-platte');
+  function ankerMessen(){
+    anker = [].map.call(document.querySelectorAll('[data-zeit]'), function(e){
+      return {y: e.getBoundingClientRect().top + window.scrollY, h: parseFloat(e.dataset.zeit)};
+    });
+    anker[0].y = window.innerHeight*0.2;
+    anker.push({y: document.documentElement.scrollHeight, h: 22.6});
+  }
+  function stunde(){
+    var y = window.scrollY + window.innerHeight*0.2;
+    if (y <= anker[0].y) return anker[0].h;
+    for (var i=1;i<anker.length;i++){ if (y <= anker[i].y){
+      var a = anker[i-1], b = anker[i]; return a.h + (b.h-a.h)*((y-a.y)/((b.y-a.y)||1));
+    }}
+    return anker[anker.length-1].h;
+  }
+  function himmelMalen(){
+    wartetHimmel = false;
+    var h = stunde(), c = farbeUm(h);
+    var hell = (0.299*c[0] + 0.587*c[1] + 0.114*c[2]) / 255;
+    himmel.style.background = 'rgb(' + c.map(Math.round).join(',') + ')';
+    wurzel.style.setProperty('--tag', Math.min(Math.max((hell-0.2)/0.7,0),1).toFixed(3));
+    wurzel.style.setProperty('--auf-himmel', hell > 0.6 ? '#2f2b3c' : '#f6f3ff');
+    wurzel.style.setProperty('--logo-filter', hell > 0.6 ? 'brightness(.2)' : 'none');
+    /* Sonne zieht ihren Bogen von links unten nach rechts unten */
+    /* Sonnenbahn: geht im Morgen-Übergang in der Mitte auf, zieht tagsüber rechts an den Texten vorbei, geht im Abend-Übergang unter.
+       Je Zeile: Uhrzeit, x in % der Breite, y in % der Höhe, Deckkraft, Größe */
+    var bahn = [[5.9,50,124,0,1.35],[6.0,50,112,1,1.35],[6.25,52,84,1,1.3],[6.5,58,56,1,1.2],[8,72,30,1,1],[12.5,90,14,1,1],[16.3,94,30,1,1],[18.2,90,46,1,1.05],[19.8,78,60,1,1.15],[20.3,66,92,1,1.3],[20.6,60,118,1,1.35],[20.75,60,128,0,1.35]];
+    if (h <= bahn[0][0] || h >= bahn[bahn.length-1][0]){ sonne.style.opacity = 0; }
+    else {
+      for (var bi=1; bi<bahn.length; bi++){ if (h <= bahn[bi][0]){
+        var ba = bahn[bi-1], bb = bahn[bi], bt = (h-ba[0])/(bb[0]-ba[0]); bt = bt*bt*(3-2*bt);
+        var halb = sonne.offsetWidth/2;
+        var sx = (ba[1]+(bb[1]-ba[1])*bt) * window.innerWidth/100 - halb, sy = (ba[2]+(bb[2]-ba[2])*bt) * window.innerHeight/100 - halb;
+        sonne.style.transform = 'translate(' + sx.toFixed(0) + 'px,' + sy.toFixed(0) + 'px) scale(' + (ba[4]+(bb[4]-ba[4])*bt).toFixed(2) + ')';
+        sonne.style.opacity = (ba[3]+(bb[3]-ba[3])*bt).toFixed(2);
+        break;
+      }}
+    }
+    /* Uhr */
+    var m = Math.round(h*60), hh = Math.floor(m/60), mm = m % 60;
+    var zeitText = (hh<10?'0':'') + hh + ':' + (mm<10?'0':'') + mm;
+    uhrzeit.textContent = zeitText;
+    grosseUhren.forEach(function(g){ g.textContent = zeitText; });
+    istNacht = hell < 0.5;
+    /* der Tisch dreht sich ein kleines bisschen mit */
+    if (!ruhig){ var tr = tischPlatte.getBoundingClientRect(); if (tr.bottom > 0 && tr.top < window.innerHeight) tischPlatte.style.setProperty('--tischdreh', (-4 + 7*(tr.top + tr.height/2)/window.innerHeight).toFixed(2) + 'deg'); }
+    zeigerH.style.transform = 'rotate(' + ((h%12)*30) + 'deg)';
+    zeigerM.style.transform = 'rotate(' + (mm*6) + 'deg)';
+  }
+  function himmelAnstossen(){ if (!wartetHimmel){ wartetHimmel = true; requestAnimationFrame(himmelMalen); } }
+  ankerMessen(); himmelMalen();
+  window.addEventListener('scroll', himmelAnstossen, {passive:true});
+  window.addEventListener('resize', function(){ ankerMessen(); himmelAnstossen(); });
+  window.addEventListener('load', function(){ ankerMessen(); himmelAnstossen(); });
+
+  /* Sterne */
+  var sterne = document.getElementById('sterne');
+  for (var s=0; s<70; s++){
+    var st = document.createElement('i');
+    st.style.left = (zufall(s+1)*100) + '%'; st.style.top = (zufall(s+200)*100) + '%';
+    st.style.animationDelay = (-zufall(s+400)*4) + 's';
+    if (s % 9 === 0) st.className = 'gross';
+    sterne.appendChild(st);
+  }
+
+  /* Kleine Füße, die durch den Morgen tapsen */
+  var tapser = document.getElementById('tapser');
+  function fussWeg(){
+    tapser.innerHTML = '';
+    var W = tapser.clientWidth, Hh = tapser.clientHeight, schritte = W < 640 ? 17 : 22;
+    function ort(t){ return [W*(0.1 + 0.8*(0.5 - 0.5*Math.cos(t*Math.PI*2))), Hh*(0.05 + 0.9*t)]; }
+    for (var f=0; f<schritte; f++){
+      var t = f/(schritte-1), a = ort(t), b = ort(Math.min(1, t+0.01)), c = ort(Math.max(0, t-0.01));
+      var wx = b[0]-c[0], wy = b[1]-c[1], lang = Math.sqrt(wx*wx+wy*wy) || 1, seite = (f % 2 ? 1 : -1) * 9;
+      var fuss = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      fuss.setAttribute('viewBox','0 0 30 46');
+      fuss.innerHTML = '<ellipse cx="15" cy="30" rx="9" ry="14"/><circle cx="6" cy="11" r="3"/><circle cx="12" cy="7" r="3.2"/><circle cx="19" cy="7" r="3"/><circle cx="25" cy="11" r="2.6"/>';
+      fuss.style.left = (a[0] - wy/lang*seite).toFixed(0) + 'px';
+      fuss.style.top = (a[1] + wx/lang*seite).toFixed(0) + 'px';
+      fuss.style.setProperty('--dreh','rotate(' + (Math.atan2(wy, wx)*180/Math.PI + 90).toFixed(0) + 'deg) scaleX(' + (f % 2 ? 1 : -1) + ')');
+      fuss.style.animationDelay = (f*0.24).toFixed(2) + 's';
+      tapser.appendChild(fuss);
+    }
+  }
+  fussWeg();
+  window.addEventListener('resize', fussWeg);
+
+  /* Häuser mit Fenstern, in denen abends Licht angeht */
+  var haeuser = document.getElementById('haeuser'), hs = '<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">', x = -10, nr = 0;
+  while (x < 1210){
+    var b = 70 + Math.round(zufall(nr+7)*70), hoch = 90 + Math.round(zufall(nr+31)*130), oben = 240 - hoch;
+    hs += '<rect class="haus" x="' + x + '" y="' + oben + '" width="' + b + '" height="' + hoch + '"/>';
+    for (var wy = oben+16; wy < 222; wy += 30){ for (var wx = x+12; wx < x+b-18; wx += 24){
+      var an = zufall(wx*3.1 + wy*1.7) > 0.62;
+      hs += '<rect class="fenster' + (an ? ' an' : '') + '" x="' + wx + '" y="' + wy + '" width="12" height="16" rx="1.5"' + (an ? ' style="animation-delay:' + (zufall(wx+wy)*3.2).toFixed(2) + 's"' : '') + '/>';
+    }}
+    x += b + 4; nr++;
+  }
+  haeuser.innerHTML = hs + '</svg>';
+
+  /* ── Krümel und Sternenstaub ── */
+  var schicht = document.getElementById('kruemel');
+  function kruemel(x, y, anzahl, alsStern){
+    if (ruhig) return;
+    for (var i=0; i<anzahl; i++){
+      var k = document.createElement('i');
+      k.className = istNacht || alsStern ? 'stern' : 'stern tag';
+      k.style.left = x + 'px'; k.style.top = y + 'px';
+      k.style.setProperty('--dx', (Math.random()*70 - 35).toFixed(0) + 'px');
+      k.style.setProperty('--dy', (Math.random()*60 + 12).toFixed(0) + 'px');
+      schicht.appendChild(k);
+      setTimeout(function(e){ e.remove(); }, 1000, k);
+    }
+  }
+  window.addEventListener('pointerdown', function(e){ kruemel(e.clientX, e.clientY, 7); }, {passive:true});
+
+  /* ── Der Mauszeiger ist eine Pommes (nur mit Maus, nicht am Handy) ── */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !ruhig){
+    var zeiger = document.getElementById('zeiger'), zx = 0, zy = 0, tx = -200, ty = -200, lx = 0, ly = 0, weg = 0;
+    wurzel.classList.add('eigener-zeiger');
+    window.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY; zeiger.style.opacity = 1;
+      weg += Math.abs(tx-lx) + Math.abs(ty-ly); lx = tx; ly = ty;
+      if (weg > 55){ weg = 0; kruemel(tx, ty + 8, 1); }
+      var ziel = e.target.closest ? e.target : null;
+      zeiger.classList.toggle('greift', !!(ziel && ziel.closest('a,button,summary,.buchstabe,.atemraum')));
+    }, {passive:true});
+    window.addEventListener('pointerdown', function(){ zeiger.classList.add('tunkt'); });
+    window.addEventListener('pointerup', function(){ zeiger.classList.remove('tunkt'); });
+    document.addEventListener('mouseleave', function(){ zeiger.style.opacity = 0; });
+    (function nachziehen(){
+      zx += (tx-zx)*0.5; zy += (ty-zy)*0.5;
+      zeiger.style.transform = 'translate(' + zx.toFixed(1) + 'px,' + zy.toFixed(1) + 'px)';
+      requestAnimationFrame(nachziehen);
+    })();
+    /* das Handy am Anfang kippt der Maus hinterher */
+    var kipp = document.getElementById('kipp'), anfang = document.querySelector('.anfang');
+    anfang.addEventListener('pointermove', function(e){
+      var b = anfang.getBoundingClientRect();
+      kipp.style.transform = 'perspective(900px) rotateY(' + (((e.clientX-b.left)/b.width - 0.5)*18).toFixed(1) + 'deg) rotateX(' + ((0.5 - (e.clientY-b.top)/b.height)*12).toFixed(1) + 'deg)';
+    });
+    anfang.addEventListener('pointerleave', function(){ kipp.style.transform = ''; });
+  }
+
+  /* ── Küchentisch ── */
+  var dinge = {
+    pommes:{woher:'Der Titel', titel:'Warum Pommes zum Frühstück', text:'Ich weiß, das passt erst mal nicht so richtig zu Trennung und Alleinerziehendsein, aber ich wollte es ganz bewusst nicht so schwer machen, auch den Titel nicht. So eine Trennung fühlt sich ja eh schon schwer genug an, und ich wollte dem, naja, einfach ein bisschen Leichtigkeit geben.'},
+    kaffee:{woher:'Aus Kapitel 4', titel:'Fünf Minuten Kaffee in Ruhe', text:'Dein Selbstwert wächst, wenn Du Erfolge feierst, auch die ganz kleinen. Zum Beispiel, dass Du es heute trotz allem pünktlich zum Kindergarten geschafft hast, oder dass Du Dir fünf Minuten für einen Kaffee in Ruhe genommen hast.'},
+    brief:{woher:'Aus Kapitel 1', titel:'„Ihnen geht es doch eigentlich gut.“', text:'Bei der Psychologin saß ich erst ewig in der Warteschlange, und dann kam dieser Satz. Mir ging es überhaupt nicht gut. Bei den Beratungsstellen habe ich gute Informationen zu Anträgen bekommen, aber aufgehoben habe ich mich da halt nicht gefühlt.'},
+    bild:{woher:'Aus Kapitel 3', titel:'Mama braucht gerade einen Moment', text:'Manchmal ist es völlig in Ordnung, Deinem Kind ehrlich zu sagen, dass Mama gerade einen Moment für sich braucht und dass das nichts mit ihm zu tun hat. Kinder lernen dabei sogar was Wichtiges, nämlich dass auch Erwachsene Pausen brauchen dürfen.'},
+    muffins:{woher:'Aus Kapitel 4', titel:'Gekauft, nicht gebacken', text:'Beim Schulfest konnte ich nicht auch noch zehn aufwendige Kuchen backen. Also habe ich Muffins gekauft. Das ist keine Schwäche, das ist eine bewusst gesetzte Grenze.'}
+  };
+  var blase = document.getElementById('blase'), flaeche = document.querySelector('.tisch-flaeche'), dingKnoepfe = [].slice.call(document.querySelectorAll('.ding')), offenesDing = null;
+  function blaseSetzen(k){
+    var f = flaeche.getBoundingClientRect(), d = k.querySelector('svg').getBoundingClientRect(), bw = blase.offsetWidth, bh = blase.offsetHeight;
+    var links = Math.min(Math.max(d.left + d.width/2 - f.left - bw/2, 4), f.width - bw - 4);
+    var unten = (d.top + d.height/2 - f.top) < f.height*0.5;
+    blase.style.left = links + 'px';
+    blase.style.top = (unten ? d.bottom - f.top + 4 : d.top - f.top - bh - 4) + 'px';
+  }
+  function zeigeDing(name){
+    if (offenesDing === name && !blase.hidden) return;
+    var d = dinge[name], knopf = null; offenesDing = name;
+    dingKnoepfe.forEach(function(k){ var ja = k.dataset.ding === name; k.classList.toggle('gewaehlt', ja); k.setAttribute('aria-pressed', ja); if (ja) knopf = k; });
+    document.getElementById('t-woher').textContent = d.woher;
+    document.getElementById('t-titel').textContent = d.titel;
+    document.getElementById('t-text').textContent = d.text;
+    blase.hidden = false; blaseSetzen(knopf);
+    blase.classList.remove('plopp'); void blase.offsetWidth; blase.classList.add('plopp');
+  }
+  function blaseZu(){ blase.hidden = true; offenesDing = null; dingKnoepfe.forEach(function(k){ k.classList.remove('gewaehlt'); k.setAttribute('aria-pressed','false'); }); }
+  dingKnoepfe.forEach(function(k){
+    k.addEventListener('click', function(e){ e.stopPropagation(); zeigeDing(k.dataset.ding); });
+    k.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') zeigeDing(k.dataset.ding); });
+    k.addEventListener('focus', function(){ zeigeDing(k.dataset.ding); });
+  });
+  document.addEventListener('click', function(e){ if (!blase.hidden && !e.target.closest('.blase')) blaseZu(); });
+  window.addEventListener('resize', blaseZu);
+
+  /* ── Im Auto: drei Atemzüge ── */
+  var atemKnopf = document.getElementById('atem-knopf'), atemraum = document.getElementById('atemraum');
+  var wort = document.getElementById('atem-wort'), stand = document.getElementById('atem-stand'), atemUhren = [];
+  function spaeter(f, ms){ atemUhren.push(setTimeout(f, ms)); }
+  function atemZu(){
+    atemUhren.forEach(clearTimeout); atemUhren = [];
+    atemraum.classList.remove('offen','ein'); atemraum.setAttribute('aria-hidden','true'); atemraum.tabIndex = -1;
+    wurzel.classList.remove('atemzu'); atemKnopf.textContent = 'Noch mal atmen'; atemKnopf.focus({preventScroll:true});
+  }
+  function atemAuf(){
+    var einZeit = ruhig ? 2500 : 4000, ausZeit = ruhig ? 3000 : 5000, zug = 0;
+    atemraum.classList.add('offen'); atemraum.setAttribute('aria-hidden','false'); atemraum.tabIndex = 0;
+    wurzel.classList.add('atemzu'); atemraum.focus({preventScroll:true});
+    wort.textContent = ''; stand.textContent = 'Gleich geht es los.';
+    (function runde(){
+      if (zug === 3){ wort.textContent = 'gut so'; stand.textContent = 'Das waren drei. Mehr war es nicht.'; spaeter(atemZu, 2200); return; }
+      zug++; stand.textContent = 'Atemzug ' + zug + ' von 3';
+      wort.textContent = 'ein'; atemraum.classList.add('ein');
+      spaeter(function(){ wort.textContent = 'aus'; atemraum.classList.remove('ein'); spaeter(runde, ausZeit); }, einZeit);
+    })();
+  }
+  atemKnopf.addEventListener('click', function(e){ e.stopPropagation(); atemAuf(); });
+  atemraum.addEventListener('click', atemZu);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && atemraum.classList.contains('offen')) atemZu(); });
+
+  /* ── Kühlschrank: acht Zettel, acht Werkzeuge aus dem Buch ── */
+  var werkzeuge = [
+    {name:'Der Schutzanzug', wofuer:'Für Gespräche mit dem Ex, vor denen Dir schon mulmig ist.', kap:3, farbe:'#ffffff', text:'Wenn ein schwieriges Gespräch mit Deinem Ex ansteht, ziehst Du Dir vorher in Ruhe in Gedanken einen Schutz an, so wie eine Feuerwehrfrau ihre Ausrüstung. Erst wenn der sitzt, lässt Du das Gespräch in Deiner Vorstellung anfangen.'},
+    {name:'Der kleine Notfallplan', wofuer:'Für die Momente, in denen alles auf einmal hochkommt.', kap:3, farbe:'#f3cedc', text:'Ein Lied, ein Mensch, den Du auch spät noch anrufen kannst, und ein Satz für Dich selbst. Zum Beispiel so was wie: Das ist gerade ein schwerer Moment, kein schweres Leben.'},
+    {name:'Stopp statt Nein', wofuer:'Für Grenzen, die sonst überhört werden.', kap:4, farbe:'#f6e3ae', text:'Ein Nein hat viele Facetten und wird oft überhört. Ein Stopp hat nur eine einzige Bedeutung und wird fast immer verstanden.'},
+    {name:'Der Ein-Minuten-Check-in', wofuer:'Damit Du merkst, wie angespannt Du gerade bist.', kap:3, farbe:'#d8e7f1', text:'Du wanderst in Gedanken einmal von den Füßen bis zum Kopf. Sind die Schultern hochgezogen, ist der Kiefer fest? Bemerken reicht schon, und das geht auch an der roten Ampel.'},
+    {name:'Die Fünf-Sinne-Hand', wofuer:'Für die Tage, an denen Du gar nicht mehr weißt, was Dir guttut.', kap:7, farbe:'#efecfb', text:'Du zeichnest Deine Hand nach, und jeder Finger steht für einen Sinn. Rein kommt, was Dir guttut. Steht da zum Beispiel, ich rieche gern Orangen, dann gehst Du los und kaufst Dir eine.'},
+    {name:'Schütteln und loslassen', wofuer:'Wenn die Anspannung so groß ist, dass Atmen nicht mehr reicht.', kap:3, farbe:'#cbdddd', text:'Arme, Beine, Kopf, einfach alles schütteln, wie ein Hund, der sich das Wasser abschüttelt. Ein bis zwei Minuten reichen schon, gern mit Geräuschen.'},
+    {name:'Das Ressourcen\u00adfeld', wofuer:'Macht sichtbar, was Du alles kannst.', kap:6, farbe:'#f2cfa8', text:'Du nimmst Dir ein großes Blatt, malst Dich in die Mitte und schreibst drumherum alles, was Du gut kannst. An schlechten Tagen gehst Du hin und greifst Dir eine Ressource raus. Bei mir ist das Malen.'},
+    {name:'Größer werden', wofuer:'Für die Tage, an denen Du Dich kleiner machst, als Du bist.', kap:4, farbe:'#ffffff', text:'Du machst Dich erst ganz klein, wie ein Paket, das verschickt werden soll. Dann nimmst Du langsam wieder Raum ein und richtest Dich auf.'},
+    {name:'Mir geht es heute', wofuer:'Ein Tagebuch für das, was Du wirklich fühlst.', kap:2, farbe:'#f3cedc', text:'Du nimmst Dir ein Heft und ein paar Minuten am Abend, und der erste Satz fängt immer gleich an: Mir geht es heute. Danach schreibst Du weiter, ohne zu überlegen, ob das jetzt richtig ist.'},
+    {name:'Fünfmal Warum', wofuer:'Damit Du rausfindest, was hinter Deiner Wut steckt.', kap:2, farbe:'#d8e7f1', text:'Du nimmst einen Satz wie: Ich bin wütend auf meinen Ex. Dann fragst Du fünfmal hintereinander warum. Am Ende landest Du meistens ganz woanders, als Du gedacht hast.'},
+    {name:'Wie redest Du mit Dir?', wofuer:'Für die Stimme im Kopf, die Dich ständig runtermacht.', kap:4, farbe:'#f6e3ae', text:'Dir fällt ein Glas runter und Du denkst, wie kann ich nur so dumm sein. Frag Dich dann mal ehrlich, ob Du so mit Deinem Kind sprechen würdest. Oder mit Deiner besten Freundin.'},
+    {name:'Den Kritiker einladen', wofuer:'Wenn der innere Kritiker nicht aufhört zu meckern.', kap:4, farbe:'#efecfb', text:'Die Stimme, die ständig bewertet, kriegst Du selten zum Schweigen. Du kannst sie aber fragen: Cool, dass Du da bist, wie kannst Du mir eigentlich helfen?'},
+    {name:'Raus aus der Gruppe', wofuer:'Für Chatgruppen, in denen Du nur noch angreifbar bist.', kap:5, farbe:'#cbdddd', text:'Wenn es in der Chatgruppe mit der Familie vom Ex nur noch Konflikte gibt, darfst Du da rausgehen. Für die Fotos vom Enkelkind lässt sich ja eine neue, kleinere Gruppe machen.'},
+    {name:'Drei Dinge', wofuer:'Dankbarkeit als Weg zurück zu Deinen Stärken.', kap:6, farbe:'#ffffff', text:'Nenn Dir mindestens drei Dinge, für die Du aus tiefstem Herzen dankbar bist, egal wie klein. Dahinter steckt oft eine Stärke von Dir, die das überhaupt erst möglich gemacht hat.'},
+    {name:'Von oben gucken', wofuer:'Wenn Du in einem Problem feststeckst.', kap:7, farbe:'#f2cfa8', text:'Wie würde eine gute Freundin das von außen sehen? Und was würde Dir Dein Ich in fünf Jahren dazu sagen?'},
+    {name:'Eine andere Karte', wofuer:'Wenn Dein Plan fürs Leben gerade zusammenbricht.', kap:7, farbe:'#f3cedc', text:'Viele von uns bauen sich ein Kartenhaus, und wenn eine Karte fehlt, bricht scheinbar alles zusammen. Wenn bei Dir eine fehlt, nimm eine andere.'}
+  ];
+  var wand = document.getElementById('zettelwand'), schief = [-3,2.5,-1.5,4,-4,1.5,3,-2.5,2,-3.5,1,-2,3.5,-1,2.5,-4], notizen = [];
+  werkzeuge.forEach(function(w,i){
+    var n = document.createElement('button');
+    n.type = 'button'; n.className = 'notiz';
+    n.style.setProperty('--farbe', w.farbe); n.style.setProperty('--r', schief[i] + 'deg'); n.style.animationDelay = (i*0.05) + 's';
+    n.innerHTML = '<span class="kap">Kapitel ' + w.kap + '</span><span class="titel" lang="de"></span><span class="wofuer"></span><span class="inhalt"></span>';
+    n.querySelector('.wofuer').textContent = w.wofuer;
+    n.querySelector('.titel').textContent = w.name; n.querySelector('.inhalt').textContent = w.text;
+    n.addEventListener('click', function(e){ e.stopPropagation(); var war = n.classList.contains('offen'); notizen.forEach(zu); if (!war) auf(n); });
+    wand.appendChild(n); notizen.push(n);
+  });
+  function zu(n){ n.classList.remove('offen'); n.setAttribute('aria-expanded','false'); }
+  function auf(n){ n.classList.add('offen'); n.setAttribute('aria-expanded','true'); }
+  notizen.forEach(zu);
+  document.addEventListener('click', function(){ notizen.forEach(zu); });
+
+  /* ── Magnetbuchstaben: mit Finger oder Maus verschieben ── */
+  var buchstaben = document.getElementById('buchstaben'), magnetFarben = ['#7a6bc9','#9dbb16','#e0a860','#d48fb0','#6fa3c4','#7fb5ae'];
+  'POMMES'.split('').forEach(function(b,i){
+    var el = document.createElement('span');
+    el.className = 'buchstabe'; el.textContent = b;
+    el.style.setProperty('--f', magnetFarben[i]); el.style.setProperty('--r', [-8,5,-3,9,-6,4][i] + 'deg');
+    var dx = 0, dy = 0, sx = 0, sy = 0, zieht = false;
+    el.addEventListener('pointerdown', function(e){ zieht = true; sx = e.clientX - dx; sy = e.clientY - dy; el.setPointerCapture(e.pointerId); e.preventDefault(); });
+    el.addEventListener('pointermove', function(e){ if (!zieht) return; dx = e.clientX - sx; dy = e.clientY - sy; el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px'); });
+    function los(){ zieht = false; }
+    el.addEventListener('pointerup', los); el.addEventListener('pointercancel', los);
+    buchstaben.appendChild(el);
+  });
+
+  /* ── Hereinkommen beim Scrollen, Füße und Fensterlichter starten ── */
+  var lichtkreis = document.getElementById('lichtkreis'), flug = document.getElementById('flug'), stapel = document.getElementById('stapel'), streich = document.getElementById('streich');
+  function sternenSpur(){
+    var bild = flug.querySelector('img'), n = 0;
+    var takt = setInterval(function(){
+      var b = bild.getBoundingClientRect();
+      kruemel(b.left + b.width*0.2, b.top + b.height*0.7, 2, true);
+      if (++n > 34) clearInterval(takt);
+    }, 70);
+  }
+  var aufListe = [].slice.call(document.querySelectorAll('.auf'));
+  if (!('IntersectionObserver' in window) || ruhig){
+    aufListe.forEach(function(e){ e.classList.add('da'); });
+    tapser.classList.add('los'); haeuser.classList.add('los'); lichtkreis.classList.add('los'); stapel.classList.add('los'); streich.classList.add('los');
+  } else {
+    var seher = new IntersectionObserver(function(liste){
+      liste.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add(e.target.classList.contains('auf') ? 'da' : 'los'); seher.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    aufListe.forEach(function(e){ seher.observe(e); });
+    seher.observe(tapser); seher.observe(haeuser); seher.observe(lichtkreis); seher.observe(stapel); seher.observe(streich);
+    new IntersectionObserver(function(l, selbst){ if (l[0].isIntersecting){ flug.classList.add('los'); sternenSpur(); selbst.disconnect(); } }, {threshold:.45}).observe(flug);
+  }
+
+  /* ── Die Achterbahn: ein Wagen fährt die Wellen ab, solange man scrollt ── */
+  var strecke = document.getElementById('strecke'), svg = document.getElementById('bahn-svg');
+  var spur = document.getElementById('spur'), gefahren = document.getElementById('gefahren'), wagen = document.getElementById('wagen'), stuetzen = document.getElementById('stuetzen');
+  var laenge = 0, sichtbar = false, faehrt = false, B = 0, H = 0, wellen = 3, pIst = 0.04, pSoll = 0.04, marken = [];
+  var oben = ['ein guter Tag','noch ein guter Tag','und die werden mehr'], unten = ['ein Lied im Radio','dieser eine Blick','irgendeine Kleinigkeit'];
+  function hoehe(t){
+    var mitte = H*0.64 - t*H*0.20, ausschlag = H*0.27*(1 - 0.25*t);
+    return mitte - ausschlag*Math.sin(t*wellen*2*Math.PI - 0.5);
+  }
+  function bauen(){
+    B = strecke.clientWidth; H = strecke.clientHeight;
+    wellen = B < 640 ? 2.25 : 3.25;
+    svg.setAttribute('viewBox', '0 0 ' + B + ' ' + H);
+    var d = '', n = 200, st = '';
+    for (var i=0; i<=n; i++){ var t = i/n; d += (i ? 'L' : 'M') + (t*B).toFixed(1) + ' ' + hoehe(t).toFixed(1); }
+    for (var x=26; x<B; x+=52){ st += 'M' + x + ' ' + (hoehe(x/B)+3).toFixed(1) + 'V' + H; }
+    spur.setAttribute('d', d); gefahren.setAttribute('d', d); stuetzen.setAttribute('d', st + 'M0 ' + (H-1) + 'H' + B);
+    laenge = gefahren.getTotalLength();
+    gefahren.style.strokeDasharray = laenge;
+    /* Beschriftungen an allen Hoch- und Tiefpunkten */
+    marken.forEach(function(m){ m.el.remove(); }); marken = [];
+    for (var k=0; k<3; k++){ [[0.25+k, oben[k], true],[0.75+k, unten[k], false]].forEach(function(e){
+      var t = (e[0]*2*Math.PI + 0.5) / (wellen*2*Math.PI);
+      if (t > 0.95) return;
+      var el = document.createElement('span'); el.className = 'marke-text'; el.textContent = e[1];
+      el.style.left = Math.min(Math.max(t*B, 84), B-96) + 'px';
+      el.style.top = (hoehe(t) + (e[2] ? -84 : 22)) + 'px';
+      strecke.appendChild(el); marken.push({el:el, t:t});
+    }); }
+    zeichnen();
+  }
+  function zeichnen(){
+    var l = laenge*pIst, ort = gefahren.getPointAtLength(l), vor = gefahren.getPointAtLength(Math.min(laenge, l+4));
+    var winkel = Math.atan2(vor.y-ort.y, vor.x-ort.x) * 180/Math.PI * 0.7;
+    wagen.setAttribute('transform', 'translate(' + ort.x.toFixed(1) + ',' + ort.y.toFixed(1) + ') rotate(' + winkel.toFixed(1) + ') scale(' + (B < 640 ? 1.15 : 1.5) + ')');
+    gefahren.style.strokeDashoffset = laenge*(1-pIst);
+    marken.forEach(function(m){ m.el.classList.toggle('an', pIst >= m.t - 0.03); });
+  }
+  function rollen(){
+    pIst += (pSoll-pIst) * (ruhig ? 1 : 0.09);
+    zeichnen();
+    if (Math.abs(pSoll-pIst) > 0.0006){ requestAnimationFrame(rollen); } else { faehrt = false; }
+  }
+  function anstossen(){
+    if (!sichtbar) return;
+    var r = strecke.getBoundingClientRect(), vh = window.innerHeight;
+    pSoll = ruhig ? 0.97 : 0.04 + Math.min(Math.max((vh*0.95 - r.top) / (vh*0.75 + r.height*0.4), 0), 1) * 0.93;
+    if (!faehrt){ faehrt = true; requestAnimationFrame(rollen); }
+  }
+  bauen();
+  window.addEventListener('resize', bauen);
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(l){ sichtbar = l[0].isIntersecting; anstossen(); }).observe(strecke);
+  } else { sichtbar = true; }
+  window.addEventListener('scroll', anstossen, {passive:true});
+
+  /* ── Tagesbahn: der Wagen fährt unten am Rand durch den ganzen Tag ── */
+  var tbSvg = document.getElementById('tb-svg'), tbSpur = document.getElementById('tb-spur'), tbGefahren = document.getElementById('tb-gefahren'), tbWagen = document.getElementById('tb-wagen');
+  var tbLaenge = 0, tbWartet = false;
+  function tbBauen(){
+    var W = window.innerWidth, wel = W < 640 ? 4.5 : 8.5, d = '', n = 240;
+    tbSvg.setAttribute('viewBox', '0 0 ' + W + ' 58');
+    for (var i=0; i<=n; i++){ var t = i/n; d += (i ? 'L' : 'M') + (t*W).toFixed(1) + ' ' + (44 - 8*Math.sin(t*wel*2*Math.PI)).toFixed(1); }
+    tbSpur.setAttribute('d', d); tbGefahren.setAttribute('d', d);
+    tbLaenge = tbGefahren.getTotalLength(); tbGefahren.style.strokeDasharray = tbLaenge;
+    tbFahren();
+  }
+  function tbFahren(){
+    tbWartet = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight, p = 0.05 + 0.87 * (max > 0 ? Math.min(1, window.scrollY/max) : 0);
+    var l = tbLaenge*p, ort = tbGefahren.getPointAtLength(l), vor = tbGefahren.getPointAtLength(Math.min(tbLaenge, l+3));
+    tbWagen.setAttribute('transform', 'translate(' + ort.x.toFixed(1) + ',' + ort.y.toFixed(1) + ') rotate(' + (Math.atan2(vor.y-ort.y, vor.x-ort.x)*180/Math.PI).toFixed(1) + ') scale(.62)');
+    tbGefahren.style.strokeDashoffset = tbLaenge*(1-p);
+  }
+  tbBauen();
+  window.addEventListener('resize', tbBauen);
+  window.addEventListener('scroll', function(){ if (!tbWartet){ tbWartet = true; requestAnimationFrame(tbFahren); } }, {passive:true});
+
+})();
+</script>

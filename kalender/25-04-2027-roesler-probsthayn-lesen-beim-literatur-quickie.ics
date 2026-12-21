@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TELL Verlag//Termine//DE
+BEGIN:VEVENT
+UID:25-04-2027-roesler-probsthayn-lesen-beim-literatur-quickie@tell-verlag.de
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Berlin:20270425T160000
+DTEND;TZID=Europe/Berlin:20270425T180000
+SUMMARY:Rösler & Probsthayn lesen beim „Literatur Quickie“
+LOCATION:Hamburg
+DESCRIPTION:Alexander Rösler und Lou A. Probsthayn lesen bei der Hamburger Lesebühne Literatur Quickie.
+URL:https://www.literatur-quickie.org
+END:VEVENT
+END:VCALENDAR
